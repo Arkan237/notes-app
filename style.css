@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    /* Light color token */
+    --color-primary: #785A1B;
+    --color-secondary: #6D5D40;
+    --color-tertiary: #845334;
+    --color-error: #A73B21;
+    --color-primary-container: #F5CC81;
+    --color-secondary-container: #F6E0BB;
+    --color-tertiary-container: #FFBE97;
+    --color-error-container: #FD795A;
+    --color-surface-container: #F8ECDD;
+    
+    /* Dark color token */
+    --color-primary-dark: #E8C088;
+    --color-secondary-dark: #DCC3A1;
+    --color-tertiary-dark: #FFCCB6;
+    --color-error-dark: #F97758;
+    --color-primary-container-dark: #6A4D20;
+    --color-secondary-container-dark: #493920;
+    --color-tertiary-container-dark: #FEBA9A;
+    --color-error-container-dark: #85230A;
+    --color-surface-container-dark: #120D08;
+
+    /* Animation token */
+    --ease-emphasized-accelerate: cubic-bezier(0.3, 0.0, 0.8, 0.15);
+    --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+    --ease-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
+}
+
+* {
+    font-family: "Roboto", sans-serif;
+    user-select: none;
+}
+
+.ripple-effect {
+    position: absolute;
+    border-radius: 9999px;
+    background: currentColor;
+    pointer-events: none;
+    opacity: 0.24;
+    animation: ripple 3s var(--ease-standard);
+}
+
+.fade-in {
+    animation: dialog-fade-in 300ms var(--ease-emphasized-decelerate) forwards;
+}
+
+.fade-out {
+    animation: dialog-fade-out 300ms var(--ease-emphasized-accelerate) forwards;
+}
+
+/* .card i, nav span {
+    &:hover {@apply text-gray-600 dark:text-gray-300;}
+    &:active {@apply text-gray-500 dark:text-gray-200;}
+} */
+
+@layer components {
+    .fab {
+        @apply fixed bottom-7 right-7 z-10 bg-primary-container text-primary w-15 rounded-2xl shadow-xl/25 aspect-square flex justify-center items-center overflow-hidden hover:opacity-[0.92] active:opacity-[0.9] lg:hidden dark:bg-primary-container-dark dark:text-primary-dark;
+    }
+
+    .card {
+        @apply max-w-3xl bg-secondary-container p-5 rounded-2xl overflow-hidden relative flex justify-between items-center dark:bg-secondary-container-dark;
+        
+        span {
+            h3 {@apply text-2xl font-semibold mb-0.5 text-primary dark:text-primary-dark;}
+            p {@apply text-base italic text-secondary dark:text-secondary-dark;}
+        }
+        
+        button {
+            @apply size-15 rounded-full;
+        }
+    }
+    
+    .dialog-container {
+        @apply fixed top-0 right-0 bottom-0 left-0 z-3 p-5 bg-black/0 flex justify-center items-center;
+        
+        .dialog {
+            @apply p-7.5 bg-surface-container rounded-3xl w-full max-w-120 opacity-0 scale-95 transition-all duration-500 ease-emphasized-decelerate;
+            div {
+                @apply flex flex-col gap-5;
+                h3 {@apply text-2xl font-medium;}
+                p {@apply text-base text-gray-700;}
+                div {
+                    @apply text-base text-primary font-medium flex flex-row justify-end gap-0;
+                    button {@apply overflow-hidden relative rounded-xl px-4 py-2;}
+                }
+            }
+        }
+    }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.24;
+  }
+
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-fade-in {
+  from {
+    background-color: rgba(0, 0, 0, 0);
+  }
+
+  to {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}
+
+@keyframes dialog-fade-out {
+  from {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  to {
+    background-color: rgba(0, 0, 0, 0);
+  }
+}

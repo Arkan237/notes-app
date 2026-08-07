@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <title>Notes App</title>
+</head>
+<body class="dark:bg-black">
+    <nav class="fixed top-0 left-0 right-0 z-2 bg-white h-20 p-6 flex items-center justify-between dark:bg-black dark:text-white">
+        <span class="text-2xl font-bold">📝Notes</span>
+        <div class="flex flex-row gap-3">
+            <button class="flex gap-3 p-2.5 rounded-full ripple relative overflow-hidden max-lg:hidden"><i class="material-icons" style="font-size: 25px;">add</i></button>
+            <button class="flex gap-3 p-2.5 rounded-full ripple relative overflow-hidden transition duration-150 ease-standard"><i class="material-icons" style="font-size: 25px;transform: rotate(30deg);">brightness_2</i></button>
+        </div>            
+    </nav>
+    <button class="fab"><i class="material-icons" style="font-size: 2rem;">add</i></button>
+    <main class="w-screen h-[calc(100vh-80px)] mt-20 py-3 px-5">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div class="card ripple">
+                <span>
+                    <h3>Title</h3>
+                    <p>12:30 - 2/5/2025</p>
+                </span>
+                <button class="overflow-hidden relative text-primary dark:text-primary-dark">
+                    <i class="material-icons" style="font-size: 2rem;">delete</i>
+                </button>
+            </div>
+            <div class="card ripple">
+                <span>
+                    <h3>Title</h3>
+                    <p>12:30 - 2/5/2025</p>
+                </span>
+                <button class="overflow-hidden relative">
+                    <i class="material-icons" style="font-size: 2rem; color: var(--color-primary);">delete</i>
+                </button>
+            </div>
+            <div class="card ripple">
+                <span>
+                    <h3>Title</h3>
+                    <p>12:30 - 2/5/2025</p>
+                </span>
+                <button class="overflow-hidden relative">
+                    <i class="material-icons" style="font-size: 2rem; color: var(--color-primary);">delete</i>
+                </button>
+            </div>
+            <div class="card ripple">
+                <span>
+                    <h3>Title</h3>
+                    <p>12:30 - 2/5/2025</p>
+                </span>
+                <button class="overflow-hidden relative">
+                    <i class="material-icons" style="font-size: 2rem; color: var(--color-primary);">delete</i>
+                </button>
+            </div>
+            <div class="card ripple">
+                <span>
+                    <h3>Title</h3>
+                    <p>12:30 - 2/5/2025</p>
+                </span>
+                <button class="overflow-hidden relative">
+                    <i class="material-icons" style="font-size: 2rem; color: var(--color-primary);">delete</i>
+                </button>
+            </div>
+        </div>
+    </main>
+    <div class="dialog-container hidden">
+        <div class="dialog">
+            <div class="hidden">
+                <h3>Delete this note?</h3>
+                <p>This note will be permanently deleted</p>
+                <div class="btn-container">
+                    <button>Cancel</button>
+                    <button>Delete</button>
+                </div>
+            </div>
+            <div class="hidden">
+                <h3>Note name</h3>
+                <div class="relative">
+                    <input
+                    type="text"
+                    id="name"
+                    placeholder=" "
+                    class="
+                    peer
+                    w-full
+                    rounded-md
+                    border
+                    border-[#79747e]
+                    bg-transparent
+                    px-3
+                    py-2
+                    text-base
+                    text-[#1d1b20]
+                    outline-none
+                    transition
+                    hover:border-[#1d1b20]
+                    focus:border-2
+                    focus:border-primary
+                    "
+                    />
+                        
+                    <label
+                    for="name"
+                    class="
+                    pointer-events-none
+                    absolute
+                    left-3
+                    top-1/2
+                    -translate-y-1/2
+                    bg-surface-container
+                    px-1
+                    text-[#49454f]
+                    transition-all
+                    peer-focus:top-0
+                    peer-focus:text-xs
+                    peer-focus:text-primary
+                    peer-not-placeholder-shown:top-0
+                    peer-not-placeholder-shown:text-xs
+                    "
+                    >Name</label>
+                </div>
+                <div class="btn-container">
+                    <button>Cancel</button>
+                    <button>OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
