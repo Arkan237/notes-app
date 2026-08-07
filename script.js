@@ -81,9 +81,21 @@ function addNewNotes() {
   }).format(Temporal.Now.plainDateISO())
 
   // Insert the data into the card lists
-  cards.push({ title, time: `${time} - ${date}` })
-  console.log(cards)
+  cards.push({ id: Date.now(), title, time: `${time} - ${date}` })
 
+  // Add Card Elements into the DOM
+  document.querySelector("main > div").innerHTML = cards.map(({id,title,time}) => {
+    return `<div id=${id} class="card ripple">
+      <span>
+        <h3>${title}</h3>
+        <p>${time}</p>
+      </span>
+      <button class="overflow-hidden relative text-primary dark:text-primary-dark">
+        <i class="material-icons" style="font-size: 2rem;">delete</i>
+      </button>
+    </div>`
+  }).join("")
+  
   // Put the title value into the last submitted value prop and empty the value from the input element and then exit the function
   noteInput.dataset.lastSubmittedValue = title
   noteInput.value = ""
