@@ -15,7 +15,10 @@
             <button class="flex gap-3 p-2.5 rounded-full ripple relative overflow-hidden transition duration-150 ease-standard"><i class="material-icons" style="font-size: 25px;transform: rotate(30deg);">brightness_2</i></button>
         </div>            
     </nav>
-    <button class="fab"><i class="material-icons" style="font-size: 2rem;">add</i></button>
+    <button class="fab">
+        <i class="material-icons" style="font-size: 2rem;">add</i>
+        <span class="font-semibold text-xl ml-1.5 max-md:hidden">New note</span>
+    </button>
     <main class="w-screen h-[calc(100vh-80px)] mt-20 py-3 px-5">
         <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             <div class="card ripple">
@@ -23,7 +26,7 @@
                     <h3>Title</h3>
                     <p>12:30 - 2/5/2025</p>
                 </span>
-                <button class="overflow-hidden relative text-primary dark:text-primary-dark">
+                <button class="overflow-hidden relative text-primary dark:text-primary-dark flex">
                     <i class="material-icons" style="font-size: 2rem;">delete</i>
                 </button>
             </div>
