@@ -5,6 +5,48 @@ const dialogContent = dialogContainer.firstElementChild
 // Dialog state enum
 const DialogStateEnum = Object.freeze({DELETION: 0, CREATION: 1})
 
+function parseRgbColor(color) {
+  const rgbRegex = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/i
+  const match = rgbRegex.exec(color)
+  return match
+    ? { r: Number(match[1]), g: Number(match[2]), b: Number(match[3]), a: match[4] !== undefined ? Number(match[4]) : 1 }
+    : null
+}
+
+function getStateLayerColor(button) {
+  const computedColor = getComputedStyle(button).color
+  const rgb = parseRgbColor(computedColor)
+  if (!rgb) return 'rgba(0, 0, 0, 0.08)'
+  return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.08)`
+}
+
+function addButtonStateLayer(button) {
+  button.addEventListener('pointerenter', () => {
+    if (button.querySelector('.button-state-layer')) return
+
+    if (getComputedStyle(button).position === 'static') {
+      button.style.position = 'relative'
+    }
+    if (getComputedStyle(button).overflow !== 'hidden') {
+      button.style.overflow = 'hidden'
+    }
+
+    const stateLayer = document.createElement('span')
+    stateLayer.className = 'button-state-layer'
+    stateLayer.style.position = 'absolute'
+    stateLayer.style.inset = '0'
+    stateLayer.style.borderRadius = 'inherit'
+    stateLayer.style.pointerEvents = 'none'
+    stateLayer.style.backgroundColor = getStateLayerColor(button)
+    button.appendChild(stateLayer)
+  })
+
+  button.addEventListener('pointerleave', () => {
+    const stateLayer = button.querySelector('.button-state-layer')
+    if (stateLayer) stateLayer.remove()
+  })
+}
+
 // Function to add dialog action button
 function addDialogBtnAction(dialogState) {
   const dialogBtnContainer = document.getElementsByClassName("btn-container")[dialogState].children
@@ -65,7 +107,10 @@ function toggleDialog(dialogState, hide=false) {
 }
 
 // Add ripple effect to all button elements
-document.querySelectorAll("button").forEach(e => e.classList.add("ripple"))
+document.querySelectorAll("button").forEach(button => {
+  button.classList.add("ripple")
+  addButtonStateLayer(button)
+})
 
 // Ripple animation
 document.querySelectorAll(".ripple").forEach((button) => {
