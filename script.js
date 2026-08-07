@@ -1,9 +1,20 @@
 // DOM Elements
 const dialogContainer = document.getElementsByClassName("dialog-container")[0]
 const dialogContent = dialogContainer.firstElementChild
+const noteInput = dialogContent.querySelector("div:last-of-type div input")
+
+// Reset last submitted value from the input element when entering a new one
+if (noteInput) {
+  noteInput.addEventListener("input", () => {
+    noteInput.dataset.lastSubmittedValue = ""
+  })
+}
 
 // Dialog state enum
 const DialogStateEnum = Object.freeze({DELETION: 0, CREATION: 1})
+
+// Card list
+let cards = []
 
 function parseRgbColor(color) {
   const rgbRegex = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/i
@@ -47,19 +58,46 @@ function addButtonStateLayer(button) {
   })
 }
 
+// Function to add new notes
+function addNewNotes() {
+  // Get the input title
+  const title = noteInput.value.trim()
+
+  // Check if the input is empty
+  if (!title) {
+    noteInput.reportValidity()
+    return false
+  }
+
+  // Also check if the last value hasn't cleared yet
+  if (noteInput.dataset.lastSubmittedValue === title) return false
+
+  // Get current time and formatted date as DD/MM/YYYY
+  const time = Temporal.Now.plainTimeISO().toString({ smallestUnit: "minute" })
+  const date = new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).format(Temporal.Now.plainDateISO())
+
+  // Insert the data into the card lists
+  cards.push({ title, time: `${time} - ${date}` })
+  console.log(cards)
+
+  // Put the title value into the last submitted value prop and empty the value from the input element and then exit the function
+  noteInput.dataset.lastSubmittedValue = title
+  noteInput.value = ""
+  return true
+}
+
 // Function to add dialog action button
 function addDialogBtnAction(dialogState) {
   const dialogBtnContainer = document.getElementsByClassName("btn-container")[dialogState].children
 
-  // Iterate through the dialogBtnContainer
   for (const button of dialogBtnContainer) {
-    // Add event listener to each button
-    button.addEventListener("click", e => {
-      // Check the text content inside the button
-      switch(e.target.textContent) {
-        // Cancel button
+    button.onclick = e => {
+      switch (e.target.textContent) {
         case "Cancel":
-          // Close the dialog
           toggleDialog(dialogState, true)
           e.target.innerHTML = "Cancel"
           break
@@ -67,11 +105,11 @@ function addDialogBtnAction(dialogState) {
           e.target.innerHTML = "Delete"
           break
         case "OK":
-          alert("OK")
+          if (addNewNotes()) toggleDialog(dialogState, true)
           e.target.innerHTML = "OK"
-        break
+          break
       }
-    })
+    }
   }
 }
 

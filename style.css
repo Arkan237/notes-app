@@ -54,14 +54,9 @@
     animation: dialog-fade-out 300ms var(--ease-emphasized-accelerate) forwards;
 }
 
-/* .card i, nav span {
-    &:hover {@apply text-gray-600 dark:text-gray-300;}
-    &:active {@apply text-gray-500 dark:text-gray-200;}
-} */
-
 @layer components {
     .fab {
-        @apply fixed bottom-7 right-7 z-2 p-3.5 bg-primary-container text-primary rounded-2xl shadow-xl/25 aspect-square flex justify-center items-center overflow-hidden hover:opacity-[0.92] active:opacity-[0.9] md:aspect-auto md:w-fit md:px-3.5 md:py-3 lg:hidden dark:bg-primary-container-dark dark:text-primary-dark;
+        @apply fixed bottom-7 right-7 z-2 p-3.5 bg-primary-container text-primary rounded-2xl shadow-xl/25 aspect-square flex justify-center items-center overflow-hidden hover:opacity-[0.92] active:opacity-[0.9] md:aspect-auto md:w-fit md:px-3.5 md:py-3 lg:hidden dark:bg-primary-container-dark dark:text-primary-dark dark:shadow-white/50;
     }
 
     .card {
