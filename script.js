@@ -237,10 +237,13 @@ document.querySelector("nav div button:last-of-type").addEventListener("click", 
 })
 
 // Load all notes data from the browser local storage
+let noteData = []
 for (let i = 0; i < localStorage.length; i++) {
   // Retrieve note data
-  const note = JSON.parse(localStorage.getItem(localStorage.key(i)))
-
-  // Create and append the note data into card elements
-  appendCard(note)
+  const data = JSON.parse(localStorage.getItem(localStorage.key(i)))
+  noteData.push({id: localStorage.key(i), ...data})
 }
+// Sort the array based on id
+noteData.sort((a, b) => a.id - b.id);
+// Create and append the note data into card elements
+noteData.forEach(v => appendCard(v))
