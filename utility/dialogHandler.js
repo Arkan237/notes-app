@@ -40,6 +40,10 @@ function addDialogBtnAction(dialogState) {
       // Put the title value into the last submitted value prop and empty the value from the input element and then exit the function
       dialogInputBox.dataset.lastSubmittedValue = title
       setTimeout(() => dialogInputBox.value = "", 300)
+    } else {
+      // Set invalid color for input box and its label
+      dialogInputBox.classList.add("focus:invalid:border-error", "dark:focus:invalid:border-error-dark")
+      dialogInputBox.nextElementSibling.classList.add("peer-focus:peer-invalid:text-error", "dark:peer-focus:peer-invalid:text-error-dark")
     }
   }
 
@@ -81,6 +85,8 @@ export function toggleDialog(dialogState, hide=false) {
     dialogContent.classList.remove("ease-emphasized-accelerate", "opacity-0")
     dialogContent.classList.add("ease-emphasized-decelerate", "opacity-100")
     setTimeout(() => dialogContent.classList.add("scale-100"), 0) // Make the scaling asynchronous
+    // Focus on input box in new note dialog
+    if (dialogState === DialogStateEnum.CREATION) dialogInputBox.focus()
     // Add dialog button action
     addDialogBtnAction(dialogState)
   } else {
@@ -106,3 +112,11 @@ if (dialogInputBox) {
     dialogInputBox.dataset.lastSubmittedValue = ""
   })
 }
+
+// Remove invalid input style after lost focus
+dialogInputBox.addEventListener("blur", () => {
+  if(dialogInputBox.classList.contains("focus:invalid:border-error")) {
+      dialogInputBox.classList.remove("focus:invalid:border-error", "dark:focus:invalid:border-error-dark")
+      dialogInputBox.nextElementSibling.classList.remove("peer-focus:peer-invalid:text-error", "dark:peer-focus:peer-invalid:text-error-dark")
+  }
+})
