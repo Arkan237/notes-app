@@ -14,6 +14,9 @@ if (noteInput) {
 // Dialog state enum
 const DialogStateEnum = Object.freeze({DELETION: 0, CREATION: 1})
 
+// Note id for deletion
+let deletedNoteId
+
 function parseRgbColor(color) {
   const rgbRegex = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/i
   const match = rgbRegex.exec(color)
@@ -97,7 +100,10 @@ function createCardElement({ id, title, time }) {
   icon.textContent = 'delete'
   button.appendChild(icon)
 
-  button.addEventListener('click', () => toggleDialog(DialogStateEnum.DELETION))
+  button.addEventListener('click', e => {
+    deletedNoteId = e.target.parentElement.parentElement.id
+    toggleDialog(DialogStateEnum.DELETION)
+  })
   button.classList.add('ripple')
   addButtonStateLayer(button)
   button.addEventListener('pointerdown', handleRipple)
@@ -151,6 +157,15 @@ function addNewNotes() {
   return true
 }
 
+// Function to delete note
+function deleteNote() {
+  // Remove the card
+  document.getElementById(deletedNoteId).remove()
+
+  // Delete the data from the local storage
+  localStorage.removeItem(deletedNoteId)
+}
+
 // Function to add dialog action button
 function addDialogBtnAction(dialogState) {
   const dialogBtnContainer = document.getElementsByClassName("btn-container")[dialogState].children
@@ -163,6 +178,8 @@ function addDialogBtnAction(dialogState) {
           e.target.innerHTML = "Cancel"
           break
         case "Delete":
+          deleteNote()
+          toggleDialog(dialogState, true)
           e.target.innerHTML = "Delete"
           break
         case "OK":
