@@ -2,6 +2,7 @@
 const dialogContainer = document.getElementsByClassName("dialog-container")[0]
 const dialogContent = dialogContainer.firstElementChild
 const noteInput = dialogContent.querySelector("div:last-of-type div input")
+const cardsContainer = document.querySelector("main > div")
 
 // Reset last submitted value from the input element when entering a new one
 if (noteInput) {
@@ -12,10 +13,6 @@ if (noteInput) {
 
 // Dialog state enum
 const DialogStateEnum = Object.freeze({DELETION: 0, CREATION: 1})
-
-// Card list
-let cards = []
-const cardsContainer = document.querySelector("main > div")
 
 function parseRgbColor(color) {
   const rgbRegex = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/i
@@ -139,12 +136,14 @@ function addNewNotes() {
     year: "numeric",
   }).format(Temporal.Now.plainDateISO())
 
-  // Insert the data into the card lists
-  const cardData = { id: Date.now(), title, time: `${time} - ${date}` }
-  cards.push(cardData)
+  // Create an object from the data
+  const cardData = { id: Date.now(), title, time: `${time} - ${date}`, content: "" }
 
   // Add Card Elements into the DOM
   appendCard(cardData)
+
+  // Save the note data in the local storage
+  localStorage.setItem(cardData.id, JSON.stringify({title: cardData.title, time: cardData.time, content: cardData.content}))
 
   // Put the title value into the last submitted value prop and empty the value from the input element and then exit the function
   noteInput.dataset.lastSubmittedValue = title
@@ -236,3 +235,12 @@ document.querySelector("nav div button:last-of-type").addEventListener("click", 
     parent.classList.remove("rotate-180","opacity-0")
   }, {once:true})
 })
+
+// Load all notes data from the browser local storage
+for (let i = 0; i < localStorage.length; i++) {
+  // Retrieve note data
+  const note = JSON.parse(localStorage.getItem(localStorage.key(i)))
+
+  // Create and append the note data into card elements
+  appendCard(note)
+}
