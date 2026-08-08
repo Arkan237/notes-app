@@ -47,6 +47,12 @@ export class Card {
     card.appendChild(content)
     card.appendChild(button)
     card.addEventListener("pointerdown", handleRipple)
+    card.addEventListener("click", e => {
+      if (e.target !== [...card.children][1].firstElementChild) {
+        sessionStorage.setItem("target",id)
+        location.assign(`${location.href}editor/index.html`)
+      }
+    })
     addButtonStateLayer(card)
     return card
   }
