@@ -76,7 +76,7 @@
         @apply fixed top-0 right-0 bottom-0 left-0 z-3 p-5 bg-black/0 flex justify-center items-center;
         
         .dialog {
-            @apply p-7.5 bg-surface-container rounded-3xl w-full max-w-120 opacity-0 scale-95 transition-all duration-500 ease-emphasized-decelerate dark:bg-surface-container-dark;
+            @apply p-7.5 bg-surface-container rounded-3xl w-full max-w-150 opacity-0 scale-95 transition-all duration-500 ease-emphasized-decelerate dark:bg-surface-container-dark;
             div {
                 @apply flex flex-col gap-5;
                 h3 {@apply text-2xl font-medium dark:text-white;}
