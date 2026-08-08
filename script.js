@@ -78,8 +78,18 @@ function handleRipple(e) {
   ripple.addEventListener('animationend', () => ripple.remove())
 }
 
+// Function to create empty status element
+function createEmptyStatusElement() {
+  const statusElement = document.createElement("div")
+  statusElement.textContent = "Notes is empty"
+  statusElement.className = "w-full text-center text-gray-500"
+  return statusElement
+}
+
 // Function to create a new card element
 function createCardElement({ id, title, time }) {
+  if (!localStorage.length) document.getElementsByTagName("main")[0].firstElementChild.replaceWith(cardsContainer)
+
   const card = document.createElement('div')
   card.id = id
   card.className = 'card ripple'
@@ -164,6 +174,9 @@ function deleteNote() {
 
   // Delete the data from the local storage
   localStorage.removeItem(deletedNoteId)
+
+  // Replace card container element if local storage is empty
+  if (!localStorage.length) cardsContainer.replaceWith(createEmptyStatusElement())
 }
 
 // Function to add dialog action button
@@ -255,12 +268,19 @@ document.querySelector("nav div button:last-of-type").addEventListener("click", 
 
 // Load all notes data from the browser local storage
 let noteData = []
-for (let i = 0; i < localStorage.length; i++) {
-  // Retrieve note data
-  const data = JSON.parse(localStorage.getItem(localStorage.key(i)))
-  noteData.push({id: localStorage.key(i), ...data})
+// Check if browser local storage is empty
+if (!localStorage.length) {
+  // Replace card container with empty status element
+  cardsContainer.replaceWith(createEmptyStatusElement())
+} else {
+  // If not, load all the notes
+  for (let i = 0; i < localStorage.length; i++) {
+    // Retrieve note data
+    const data = JSON.parse(localStorage.getItem(localStorage.key(i)))
+    noteData.push({id: localStorage.key(i), ...data})
+  }
+  // Sort the array based on id
+  noteData.sort((a, b) => a.id - b.id);
+  // Create and append the note data into card elements
+  noteData.forEach(v => appendCard(v))
 }
-// Sort the array based on id
-noteData.sort((a, b) => a.id - b.id);
-// Create and append the note data into card elements
-noteData.forEach(v => appendCard(v))
