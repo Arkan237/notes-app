@@ -1,4 +1,5 @@
-import { deletedNote, addButtonStateLayer, handleRipple, toggleDialog, DialogStateEnum } from "../script"
+import { toggleDialog, DialogStateEnum } from "./dialogHandler"
+import { deletedNote, addButtonStateLayer, handleRipple } from "../script"
 
 // Card component class
 export class Card {

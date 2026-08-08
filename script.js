@@ -1,8 +1,7 @@
 import { Card } from "./utility/Card.js"
+import { dialogContent, DialogStateEnum, toggleDialog } from "./utility/dialogHandler.js"
 
 // DOM Elements
-const dialogContainer = document.getElementsByClassName("dialog-container")[0]
-const dialogContent = dialogContainer.firstElementChild
 const noteInput = dialogContent.querySelector("div:last-of-type div input")
 
 // Reset last submitted value from the input element when entering a new one
@@ -11,9 +10,6 @@ if (noteInput) {
     noteInput.dataset.lastSubmittedValue = ""
   })
 }
-
-// Dialog state enum
-export const DialogStateEnum = Object.freeze({DELETION: 0, CREATION: 1})
 
 // Note id for deletion
 export const deletedNote = {id: 0}
@@ -88,7 +84,7 @@ function createEmptyStatusElement() {
 }
 
 // Function to add new notes
-function addNewNotes() {
+export function addNewNotes() {
   // Get the input title
   const title = noteInput.value.trim()
 
@@ -117,12 +113,12 @@ function addNewNotes() {
 
   // Put the title value into the last submitted value prop and empty the value from the input element and then exit the function
   noteInput.dataset.lastSubmittedValue = title
-  noteInput.value = ""
+  setTimeout(() => noteInput.value = "", 300)
   return true
 }
 
 // Function to delete note
-function deleteNote() {
+export function deleteNote() {
   // Remove the card
   document.getElementById(deletedNote.id).remove()
 
@@ -133,61 +129,6 @@ function deleteNote() {
   if (!localStorage.length) Card.cardsContainer.replaceWith(createEmptyStatusElement())
 }
 
-// Function to add dialog action button
-function addDialogBtnAction(dialogState) {
-  const dialogBtnContainer = document.getElementsByClassName("btn-container")[dialogState].children
-
-  for (const button of dialogBtnContainer) {
-    button.onclick = e => {
-      switch (e.target.textContent) {
-        case "Cancel":
-          toggleDialog(dialogState, true)
-          e.target.innerHTML = "Cancel"
-          break
-        case "Delete":
-          deleteNote()
-          toggleDialog(dialogState, true)
-          e.target.innerHTML = "Delete"
-          break
-        case "OK":
-          if (addNewNotes()) toggleDialog(dialogState, true)
-          e.target.innerHTML = "OK"
-          break
-      }
-    }
-  }
-}
-
-// Function to show/hide dialog box
-export function toggleDialog(dialogState, hide=false) {
-  // Toggle dialog content
-  if (!hide) {
-    // Unhide dialog content
-    dialogContent.children[dialogState].classList.remove("hidden")
-    // Unhide dialog container
-    dialogContainer.classList.remove("hidden", "fade-out")
-    dialogContainer.classList.add("fade-in")
-    dialogContent.classList.remove("ease-emphasized-accelerate", "opacity-0")
-    dialogContent.classList.add("ease-emphasized-decelerate", "opacity-100")
-    setTimeout(() => dialogContent.classList.add("scale-100"), 0) // Make the scaling asynchronous
-    // Add dialog button action
-    addDialogBtnAction(dialogState)
-  } else {
-    // Fade out dialog container
-    dialogContainer.classList.remove("fade-in")
-    dialogContainer.classList.add("fade-out")
-    dialogContent.classList.remove("ease-emphasized-decelerate", "opacity-100")
-    dialogContent.classList.add("ease-emphasized-accelerate", "opacity-0")
-    dialogContent.classList.remove("scale-100")
-    
-    // Hide dialog
-    dialogContainer.addEventListener("animationend", () => {
-      dialogContainer.classList.remove("fade-out")
-      dialogContent.children[dialogState].classList.add("hidden")
-      dialogContainer.classList.add("hidden")
-    }, { once: true })
-  }
-}
 
 // Attach state layer and ripple behavior to all static buttons
 const initialButtons = document.querySelectorAll("button")
