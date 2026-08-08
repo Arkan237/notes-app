@@ -1,6 +1,6 @@
 import { toggleDialog, DialogStateEnum } from "./dialogHandler"
 import { addButtonStateLayer, handleRipple } from "./effectHandler"
-import { deletedNote } from "../script"
+import { Note } from "./NotesManagement"
 
 // Card component class
 export class Card {
@@ -37,7 +37,7 @@ export class Card {
     button.appendChild(icon)
   
     button.addEventListener('click', e => {
-      deletedNote.id = e.target.parentElement.parentElement.id
+      Note.deletedNote.id = e.target.parentElement.parentElement.id
       toggleDialog(DialogStateEnum.DELETION)
     })
     button.classList.add('ripple')

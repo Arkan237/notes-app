@@ -1,71 +1,12 @@
 import { Card } from "./utility/Card.js"
 import { dialogContent, DialogStateEnum, toggleDialog } from "./utility/dialogHandler.js"
 
-// DOM Elements
-const noteInput = dialogContent.querySelector("div:last-of-type div input")
-
-// Reset last submitted value from the input element when entering a new one
-if (noteInput) {
-  noteInput.addEventListener("input", () => {
-    noteInput.dataset.lastSubmittedValue = ""
-  })
-}
-
-// Note id for deletion
-export const deletedNote = {id: 0}
-
 // Function to create empty status element
-function createEmptyStatusElement() {
+export function createEmptyStatusElement() {
   const statusElement = document.createElement("div")
   statusElement.textContent = "Notes is empty"
   statusElement.className = "w-full text-center text-gray-500"
   return statusElement
-}
-
-// Function to add new notes
-export function addNewNotes() {
-  // Get the input title
-  const title = noteInput.value.trim()
-
-  // Check if the input is empty
-  if (!title) {
-    noteInput.reportValidity()
-    return false
-  }
-
-  // Also check if the last value hasn't cleared yet
-  if (noteInput.dataset.lastSubmittedValue === title) return false
-
-  // Get current time and formatted date as DD/MM/YYYY
-  const time = Temporal.Now.plainTimeISO().toString({ smallestUnit: "minute" })
-  const date = new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  }).format(Temporal.Now.plainDateISO())
-
-  // Create and add new card
-  const card = new Card({id: Date.now(), title, time: `${time} - ${date}`})
-
-  // Save the note data in the local storage
-  localStorage.setItem(card.id, JSON.stringify({title: card.title, time: card.time, content: ""}))
-
-  // Put the title value into the last submitted value prop and empty the value from the input element and then exit the function
-  noteInput.dataset.lastSubmittedValue = title
-  setTimeout(() => noteInput.value = "", 300)
-  return true
-}
-
-// Function to delete note
-export function deleteNote() {
-  // Remove the card
-  document.getElementById(deletedNote.id).remove()
-
-  // Delete the data from the local storage
-  localStorage.removeItem(deletedNote.id)
-
-  // Replace card container element if local storage is empty
-  if (!localStorage.length) Card.cardsContainer.replaceWith(createEmptyStatusElement())
 }
 
 // FAB/Add note button action

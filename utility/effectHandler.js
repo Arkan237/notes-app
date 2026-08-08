@@ -59,7 +59,6 @@ export function handleRipple(e) {
   ripple.addEventListener('animationend', () => ripple.remove())
 }
 
-
 // Attach state layer and ripple behavior to all static buttons
 const initialButtons = document.querySelectorAll("button")
 initialButtons.forEach(button => {

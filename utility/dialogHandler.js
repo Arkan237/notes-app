@@ -1,15 +1,47 @@
-import { addNewNotes, deleteNote } from "../script"
+import { Note } from "./NotesManagement"
 
 // Dialog elements
 export const dialogContainer = document.getElementsByClassName("dialog-container")[0]
 export const dialogContent = dialogContainer.firstElementChild
+export const dialogInputBox = dialogContainer.querySelector("div:last-of-type div input")
 
 // Dialog state enum
 export const DialogStateEnum = Object.freeze({DELETION: 0, CREATION: 1})
 
+// Function to validate input
+function validateInput(title) {
+  // Check if the input box is empty
+  if (!title) {
+    dialogInputBox.reportValidity()
+    return false
+  }
+
+  // Also check if the last value hasn't cleared yet
+  if (dialogInputBox.dataset.lastSubmittedValue === title) return false
+
+  // If all passed, return true
+  return true
+}
+
 // Function to add dialog action button
 function addDialogBtnAction(dialogState) {
   const dialogBtnContainer = document.getElementsByClassName("btn-container")[dialogState].children
+
+  const addNote = () => {
+    // Retrieve the input
+    const title = dialogInputBox.value.trim()
+    
+    // Check if input is valid
+    if (validateInput(title)) {
+      // Create new Note object
+      const note = new Note(title)
+      // Close the dialog
+      toggleDialog(dialogState, true)
+      // Put the title value into the last submitted value prop and empty the value from the input element and then exit the function
+      dialogInputBox.dataset.lastSubmittedValue = title
+      setTimeout(() => dialogInputBox.value = "", 300)
+    }
+  }
 
   for (const button of dialogBtnContainer) {
     button.onclick = e => {
@@ -19,12 +51,12 @@ function addDialogBtnAction(dialogState) {
           e.target.innerHTML = "Cancel"
           break
         case "Delete":
-          deleteNote()
+          Note.deleteNote()
           toggleDialog(dialogState, true)
           e.target.innerHTML = "Delete"
           break
         case "OK":
-          if (addNewNotes()) toggleDialog(dialogState, true)
+          addNote()
           e.target.innerHTML = "OK"
           break
       }
@@ -33,7 +65,7 @@ function addDialogBtnAction(dialogState) {
 
   // Add keydown event to input element to automatically add new notes
   dialogContent.getElementsByTagName("input")[0].addEventListener("keydown", e => {
-    if(e.key === "Enter") if (addNewNotes()) toggleDialog(dialogState, true)
+    if(e.key === "Enter") addNote()
   })
 }
 
@@ -66,4 +98,11 @@ export function toggleDialog(dialogState, hide=false) {
       dialogContainer.classList.add("hidden")
     }, { once: true })
   }
+}
+
+// Reset last submitted value from the input element when entering a new one
+if (dialogInputBox) {
+  dialogInputBox.addEventListener("input", () => {
+    dialogInputBox.dataset.lastSubmittedValue = ""
+  })
 }
