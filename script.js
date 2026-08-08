@@ -1,8 +1,9 @@
+import { Card } from "./utility/Card.js"
+
 // DOM Elements
 const dialogContainer = document.getElementsByClassName("dialog-container")[0]
 const dialogContent = dialogContainer.firstElementChild
 const noteInput = dialogContent.querySelector("div:last-of-type div input")
-const cardsContainer = document.querySelector("main > div")
 
 // Reset last submitted value from the input element when entering a new one
 if (noteInput) {
@@ -12,10 +13,10 @@ if (noteInput) {
 }
 
 // Dialog state enum
-const DialogStateEnum = Object.freeze({DELETION: 0, CREATION: 1})
+export const DialogStateEnum = Object.freeze({DELETION: 0, CREATION: 1})
 
 // Note id for deletion
-let deletedNoteId
+export const deletedNote = {id: 0}
 
 function parseRgbColor(color) {
   const rgbRegex = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/i
@@ -32,7 +33,7 @@ function getStateLayerColor(button) {
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.08)`
 }
 
-function addButtonStateLayer(button) {
+export function addButtonStateLayer(button) {
   button.addEventListener('pointerenter', () => {
     if (button.querySelector('.button-state-layer')) return
 
@@ -59,7 +60,7 @@ function addButtonStateLayer(button) {
   })
 }
 
-function handleRipple(e) {
+export function handleRipple(e) {
   e.stopPropagation()
 
   const button = e.currentTarget
@@ -86,50 +87,6 @@ function createEmptyStatusElement() {
   return statusElement
 }
 
-// Function to create a new card element
-function createCardElement({ id, title, time }) {
-  if (!localStorage.length) document.getElementsByTagName("main")[0].firstElementChild.replaceWith(cardsContainer)
-
-  const card = document.createElement('div')
-  card.id = id
-  card.className = 'card ripple'
-
-  const content = document.createElement('span')
-  const heading = document.createElement('h3')
-  heading.textContent = title
-  const paragraph = document.createElement('p')
-  paragraph.textContent = time
-  content.appendChild(heading)
-  content.appendChild(paragraph)
-
-  const button = document.createElement('button')
-  button.className = 'overflow-hidden relative text-primary dark:text-primary-dark'
-  const icon = document.createElement('i')
-  icon.className = 'material-icons'
-  icon.style.fontSize = '2rem'
-  icon.textContent = 'delete'
-  button.appendChild(icon)
-
-  button.addEventListener('click', e => {
-    deletedNoteId = e.target.parentElement.parentElement.id
-    toggleDialog(DialogStateEnum.DELETION)
-  })
-  button.classList.add('ripple')
-  addButtonStateLayer(button)
-  button.addEventListener('pointerdown', handleRipple)
-
-  card.appendChild(content)
-  card.appendChild(button)
-  card.addEventListener("pointerdown", handleRipple)
-  addButtonStateLayer(card)
-  return card
-}
-
-// Function to append the card
-function appendCard(cardData) {
-  cardsContainer.appendChild(createCardElement(cardData))
-}
-
 // Function to add new notes
 function addNewNotes() {
   // Get the input title
@@ -152,14 +109,11 @@ function addNewNotes() {
     year: "numeric",
   }).format(Temporal.Now.plainDateISO())
 
-  // Create an object from the data
-  const cardData = { id: Date.now(), title, time: `${time} - ${date}`, content: "" }
-
-  // Add Card Elements into the DOM
-  appendCard(cardData)
+  // Create and add new card
+  const card = new Card({id: Date.now(), title, time: `${time} - ${date}`})
 
   // Save the note data in the local storage
-  localStorage.setItem(cardData.id, JSON.stringify({title: cardData.title, time: cardData.time, content: cardData.content}))
+  localStorage.setItem(card.id, JSON.stringify({title: card.title, time: card.time, content: ""}))
 
   // Put the title value into the last submitted value prop and empty the value from the input element and then exit the function
   noteInput.dataset.lastSubmittedValue = title
@@ -170,13 +124,13 @@ function addNewNotes() {
 // Function to delete note
 function deleteNote() {
   // Remove the card
-  document.getElementById(deletedNoteId).remove()
+  document.getElementById(deletedNote.id).remove()
 
   // Delete the data from the local storage
-  localStorage.removeItem(deletedNoteId)
+  localStorage.removeItem(deletedNote.id)
 
   // Replace card container element if local storage is empty
-  if (!localStorage.length) cardsContainer.replaceWith(createEmptyStatusElement())
+  if (!localStorage.length) Card.cardsContainer.replaceWith(createEmptyStatusElement())
 }
 
 // Function to add dialog action button
@@ -205,7 +159,7 @@ function addDialogBtnAction(dialogState) {
 }
 
 // Function to show/hide dialog box
-function toggleDialog(dialogState, hide=false) {
+export function toggleDialog(dialogState, hide=false) {
   // Toggle dialog content
   if (!hide) {
     // Unhide dialog content
@@ -271,7 +225,7 @@ let noteData = []
 // Check if browser local storage is empty
 if (!localStorage.length) {
   // Replace card container with empty status element
-  cardsContainer.replaceWith(createEmptyStatusElement())
+  Card.cardsContainer.replaceWith(createEmptyStatusElement())
 } else {
   // If not, load all the notes
   for (let i = 0; i < localStorage.length; i++) {
@@ -282,5 +236,5 @@ if (!localStorage.length) {
   // Sort the array based on id
   noteData.sort((a, b) => a.id - b.id);
   // Create and append the note data into card elements
-  noteData.forEach(v => appendCard(v))
+  noteData.forEach(v => new Card(v))
 }
