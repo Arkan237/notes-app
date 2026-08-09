@@ -1,5 +1,6 @@
 import { Card } from "./utility/Card.js"
 import { dialogContent, DialogStateEnum, toggleDialog } from "./utility/dialogHandler.js"
+import "./utility/darkModeToggler.js"
 
 // Function to create empty status element
 export function createEmptyStatusElement() {
@@ -13,21 +14,6 @@ export function createEmptyStatusElement() {
 document.querySelector(".fab").addEventListener("click", () => toggleDialog(DialogStateEnum.CREATION))
 document.querySelector("nav div button").addEventListener("click", () => toggleDialog(DialogStateEnum.CREATION))
 
-// Dark mode toggler
-document.querySelector("nav div button:last-of-type").addEventListener("click", e => {
-  const parent = e.target.parentElement
-  parent.classList.add("rotate-180", "opacity-0")
-  parent.addEventListener("transitionend", () => {
-    if (e.target.innerHTML === "brightness_2") {
-      e.target.innerHTML = "wb_sunny"
-      document.querySelector("html").className = "dark"
-    } else {
-      e.target.innerHTML = "brightness_2"
-      document.querySelector("html").className = ""
-    }
-    parent.classList.remove("rotate-180","opacity-0")
-  }, {once:true})
-})
 
 // Load all notes data from the browser local storage
 let noteData = []
