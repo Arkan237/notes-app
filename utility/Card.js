@@ -30,8 +30,8 @@ export class Card {
   
     const button = document.createElement('button')
     button.className = 'overflow-hidden relative text-primary dark:text-primary-dark'
-    const icon = document.createElement('i')
-    icon.className = 'material-icons'
+    const icon = document.createElement('span')
+    icon.className = 'material-symbols-outlined'
     icon.style.fontSize = '2rem'
     icon.textContent = 'delete'
     button.appendChild(icon)
