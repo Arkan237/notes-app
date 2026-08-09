@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap&icons_name=arrow_back,dark_mode,light_mode,format_bold,format_italic,format_underlined,add,remove,format_color_text">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap&icons_name=arrow_back,dark_mode,light_mode,format_bold,format_italic,format_underlined,add,remove,format_color_text,save">
     <title>Edit page</title>
 </head>
 <body>
@@ -14,6 +14,11 @@
             <span>Notes</span>
         </header>
         <div>
+            <!-- Note: Save badge if any changes hasn't saved yet. Put it inside span element inside button -->
+            <!-- <div class="size-2.5 rounded-full bg-primary absolute right-0 bottom-0 dark:bg-primary-dark">
+                <div class="w-full h-full bg-primary rounded-full opacity-80 animate-ping dark:bg-primary-dark"></div>
+            </div> -->
+            <button><span class="material-symbols-outlined relative">save</span></button>
             <button><span class="material-symbols-outlined">dark_mode</span></button>
         </div>            
     </nav>
@@ -26,9 +31,13 @@
         <button><span class="material-symbols-outlined">remove</span></button>
         <label>
             <span class="material-symbols-outlined">format_color_text</span>
-            <input type="color" name="font-color">
+            <input type="color" name="font-color" value="#000000">
         </label>
     </div>
+    <main class="w-full h-[calc(100vh-(--spacing(34.25)))] mt-34.25 p-6">
+        <h1 class="text-3xl font-bold border-b w-fit max-w-240 pb-1.5 mb-3 outline-0 dark:text-white dark:border-b-white" contenteditable="true">Title</h1>
+        <div class="min-h-[calc(100%-43px)] outline-0 dark:text-white" contenteditable="true"></div>
+    </main>
     <script type="module" src="script.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 
 @layer components {
     .formatting-bar {
-        @apply h-10 py-5.5 border-b border-gray-500 flex justify-center items-center gap-2 dark:bg-black;
+        @apply w-full py-3 bg-white border-b border-gray-500 flex justify-center items-center gap-2 fixed top-20 dark:bg-black;
         
         button { @apply p-1 rounded-md flex justify-center items-center cursor-pointer dark:text-white; }
 
