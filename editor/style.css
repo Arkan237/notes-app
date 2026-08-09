@@ -1,2 +1,19 @@
 @import "tailwindcss";
-@import "../style.css"
+@import "../style.css";
+
+@layer components {
+    .formatting-bar {
+        @apply h-10 py-5.5 border-b border-gray-500 flex justify-center items-center gap-2 dark:bg-black;
+        
+        button { @apply p-1 rounded-md flex justify-center items-center cursor-pointer dark:text-white; }
+
+        input[name="font-size"] { @apply outline-1 rounded-md py-1 w-10 text-center h-7 hover:outline-2 focus:outline-2 focus:outline-primary dark:outline-white dark:text-white dark:focus:outline-primary-dark; }
+        label {
+            @apply size-8 rounded-md flex justify-center items-center cursor-pointer;
+
+            input {
+                @apply opacity-0 size-0 absolute;
+            }
+        }
+    }
+}

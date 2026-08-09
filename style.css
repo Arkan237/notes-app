@@ -37,7 +37,7 @@
     user-select: none;
 }
 
-body { @apply dark:bg-black }
+body { @apply mt-20 dark:bg-black }
 
 .ripple-effect {
     position: absolute;
@@ -66,20 +66,20 @@ body { @apply dark:bg-black }
             @apply flex flex-row gap-3;
 
             button {
-                @apply flex gap-3 p-2.5 rounded-full relative overflow-hidden;
+                @apply flex gap-3 p-2.5 rounded-full relative overflow-hidden cursor-pointer;
                 &:last-of-type { @apply transition duration-150 ease-standard; }
             }
         }
     }
 
-    main { @apply w-screen h-[calc(100vh-80px)] mt-20 py-3 px-5; }
+    main { @apply w-screen h-[calc(100vh-80px)] py-3 px-5; }
 
     .fab {
         @apply fixed bottom-7 right-7 z-2 p-3.5 bg-primary-container text-primary rounded-2xl shadow-xl/25 aspect-square flex justify-center items-center overflow-hidden hover:opacity-[0.92] active:opacity-[0.9] md:aspect-auto md:w-fit md:px-3.5 md:py-3 lg:hidden dark:bg-primary-container-dark dark:text-primary-dark dark:shadow-white/50;
     }
 
     .card {
-        @apply max-w-3xl bg-secondary-container p-5 rounded-2xl overflow-hidden relative flex justify-between items-center dark:bg-secondary-container-dark;
+        @apply max-w-3xl bg-secondary-container p-5 rounded-2xl overflow-hidden relative flex justify-between items-center cursor-pointer dark:bg-secondary-container-dark;
         
         span {
             h3 {@apply text-2xl font-semibold mb-0.5 text-primary dark:text-primary-dark;}
@@ -87,7 +87,7 @@ body { @apply dark:bg-black }
         }
         
         button {
-            @apply size-15 rounded-full;
+            @apply size-15 rounded-full cursor-pointer;
         }
     }
     
@@ -102,7 +102,7 @@ body { @apply dark:bg-black }
                 p {@apply text-base text-gray-700 dark:text-gray-500;}
                 div {
                     @apply text-base text-primary font-medium flex flex-row justify-end gap-0 dark:text-primary-dark;
-                    button {@apply overflow-hidden relative rounded-xl px-4 py-2;}
+                    button {@apply overflow-hidden relative rounded-xl px-4 py-2 cursor-pointer;}
                 }
             }
         }
