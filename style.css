@@ -37,6 +37,8 @@
     user-select: none;
 }
 
+body { @apply dark:bg-black }
+
 .ripple-effect {
     position: absolute;
     border-radius: 9999px;
@@ -55,6 +57,23 @@
 }
 
 @layer components {
+    nav {
+        @apply fixed top-0 left-0 right-0 z-2 bg-white h-20 p-6 flex items-center justify-between dark:bg-black dark:text-white;
+        
+        span { @apply text-2xl font-bold; }
+
+        div {
+            @apply flex flex-row gap-3;
+
+            button {
+                @apply flex gap-3 p-2.5 rounded-full relative overflow-hidden;
+                &:last-of-type { @apply transition duration-150 ease-standard; }
+            }
+        }
+    }
+
+    main { @apply w-screen h-[calc(100vh-80px)] mt-20 py-3 px-5; }
+
     .fab {
         @apply fixed bottom-7 right-7 z-2 p-3.5 bg-primary-container text-primary rounded-2xl shadow-xl/25 aspect-square flex justify-center items-center overflow-hidden hover:opacity-[0.92] active:opacity-[0.9] md:aspect-auto md:w-fit md:px-3.5 md:py-3 lg:hidden dark:bg-primary-container-dark dark:text-primary-dark dark:shadow-white/50;
     }
