@@ -1,6 +1,23 @@
 // DOM Elements
 const html = document.querySelector("html")
 const button = document.querySelector("nav div button:last-of-type")
+const colorInput = document.querySelector(".formatting-bar label input")
+
+// Function to change the default color input value when the content is empty
+function changeDefaultInputColor() {
+  // Retrieve the content inside local storage
+  const content = JSON.parse(localStorage.getItem(sessionStorage.getItem("target"))).content
+
+  // Check if the content is empty
+  if (!content) {
+    // Check current theme and change the value based on the theme
+    if (html.className === "dark") colorInput.value = "#FFFFFF"
+    else colorInput.value = "#000000"
+
+    // Change icon color
+    colorInput.previousElementSibling.style.color = colorInput.value
+  }
+}
 
 // Load the theme from the session storage
 const currentTheme = sessionStorage.getItem("theme") || ""
@@ -23,5 +40,6 @@ button.addEventListener("click", e => {
     }
     parent.classList.remove("rotate-180","opacity-0")
     sessionStorage.setItem("theme",html.className)
+    changeDefaultInputColor()
   }, {once:true})
 })
