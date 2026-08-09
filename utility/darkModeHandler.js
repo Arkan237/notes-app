@@ -43,3 +43,6 @@ button.addEventListener("click", e => {
     changeDefaultInputColor()
   }, {once:true})
 })
+
+// Change the default color on load too
+if (colorInput) window.addEventListener("load", changeDefaultInputColor)
