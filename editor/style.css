@@ -17,3 +17,6 @@
         }
     }
 }
+
+/* Disabled button */
+button[disabled] span {@apply text-gray-500 cursor-not-allowed}

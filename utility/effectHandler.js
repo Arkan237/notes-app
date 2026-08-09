@@ -59,8 +59,8 @@ export function handleRipple(e) {
   ripple.addEventListener('animationend', () => ripple.remove())
 }
 
-// Attach state layer and ripple behavior to all static buttons
-const initialButtons = document.querySelectorAll("button")
+// Attach state layer and ripple behavior to all static buttons except for the disabled one
+const initialButtons = document.querySelectorAll("button:not([disabled])")
 initialButtons.forEach(button => {
   button.classList.add("ripple")
   addButtonStateLayer(button)
