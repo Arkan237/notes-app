@@ -1,6 +1,6 @@
 import { Card } from "./utility/Card.js"
 import { dialogContent, DialogStateEnum, toggleDialog } from "./utility/dialogHandler.js"
-import "./utility/darkModeToggler.js"
+import "./utility/darkModeHandler.js"
 
 // Function to create empty status element
 export function createEmptyStatusElement() {

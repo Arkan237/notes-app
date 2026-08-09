@@ -35,13 +35,13 @@ export class Note {
         // Delete the data from the local storage
         localStorage.removeItem(Note.deletedNote.id)
 
-        // Clear session storage if deleted note id === target note id in session storage
-        if (sessionStorage.getItem("target") === Note.deletedNote.id) sessionStorage.clear()
+        // Delete the data from the session storage if deleted note id === target note id in session storage
+        if (sessionStorage.getItem("target") === Note.deletedNote.id) sessionStorage.removeItem("target")
 
-        // Replace card container element and clear session storage if local storage is empty
+        // Replace card container element and delete the data from session storage if local storage is empty
         if (!localStorage.length) {
             Card.cardsContainer.replaceWith(createEmptyStatusElement())
-            sessionStorage.clear()
+            sessionStorage.removeItem("target")
         }
     }
 }

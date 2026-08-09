@@ -1,2 +1,2 @@
 import "../utility/effectHandler"
-import "../utility/darkModeToggler"
+import "../utility/darkModeHandler"
