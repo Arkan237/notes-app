@@ -13,31 +13,41 @@ function getStateLayerColor(button) {
   return `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.08)`
 }
 
-export function addButtonStateLayer(button) {
-  button.addEventListener('pointerenter', () => {
-    if (button.querySelector('.button-state-layer')) return
+function handlePointerEnter(e) {
+  const button = e.target
+  if (button.querySelector('.button-state-layer')) return
+  
+  if (getComputedStyle(button).position === 'static') {
+    button.style.position = 'relative'
+  }
+  if (getComputedStyle(button).overflow !== 'hidden') {
+    button.style.overflow = 'hidden'
+  }
+  
+  const stateLayer = document.createElement('span')
+  stateLayer.className = 'button-state-layer'
+  stateLayer.style.position = 'absolute'
+  stateLayer.style.inset = '0'
+  stateLayer.style.borderRadius = 'inherit'
+  stateLayer.style.pointerEvents = 'none'
+  stateLayer.style.backgroundColor = getStateLayerColor(button)
+  button.appendChild(stateLayer)
+}
 
-    if (getComputedStyle(button).position === 'static') {
-      button.style.position = 'relative'
-    }
-    if (getComputedStyle(button).overflow !== 'hidden') {
-      button.style.overflow = 'hidden'
-    }
-
-    const stateLayer = document.createElement('span')
-    stateLayer.className = 'button-state-layer'
-    stateLayer.style.position = 'absolute'
-    stateLayer.style.inset = '0'
-    stateLayer.style.borderRadius = 'inherit'
-    stateLayer.style.pointerEvents = 'none'
-    stateLayer.style.backgroundColor = getStateLayerColor(button)
-    button.appendChild(stateLayer)
-  })
-
-  button.addEventListener('pointerleave', () => {
+function handlePointerLeave(e) {
+    const button = e.target
     const stateLayer = button.querySelector('.button-state-layer')
     if (stateLayer) stateLayer.remove()
-  })
+}
+
+export function addButtonStateLayer(button) {
+  button.addEventListener('pointerenter', handlePointerEnter)
+  button.addEventListener('pointerleave', handlePointerLeave)
+}
+
+export function removeButtonStateLayer(button) {
+  button.removeEventListener('pointerenter', handlePointerEnter)
+  button.removeEventListener('pointerleave', handlePointerLeave)
 }
 
 export function handleRipple(e) {
