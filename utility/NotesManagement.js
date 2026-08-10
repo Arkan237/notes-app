@@ -27,6 +27,18 @@ export class Note {
         localStorage.setItem(card.id, JSON.stringify({title: card.title, time: card.time, content: ""}))
     }
 
+    // Function to save note
+    static saveNote(title, content) {
+        // Get current note id from the session storage
+        const currNoteId = sessionStorage.getItem("target")
+        
+        // Get note creation time
+        const timeCreated = JSON.parse(localStorage.getItem(currNote)).time
+
+        // Save it to local storage
+        localStorage.setItem(currNote, JSON.stringify({id: currNoteId, title, time: timeCreated, content}))
+    }
+
     // Function to delete note
     static deleteNote() {
         // Remove the card
