@@ -1,6 +1,4 @@
-import { toggleDialog, DialogStateEnum } from "./dialogHandler"
 import { addButtonStateLayer, handleRipple } from "./effectHandler"
-import { Note } from "./NotesManagement"
 
 // Card component class
 export class Card {
@@ -37,8 +35,9 @@ export class Card {
     button.appendChild(icon)
   
     button.addEventListener('click', e => {
-      Note.deletedNote.id = e.target.parentElement.parentElement.id
-      toggleDialog(DialogStateEnum.DELETION)
+      e.stopPropagation()
+      const cardId = e.currentTarget.closest('.card')?.id
+      if (cardId) window.dispatchEvent(new CustomEvent('note:delete-request', { detail: { id: cardId } }))
     })
     button.classList.add('ripple')
     addButtonStateLayer(button)

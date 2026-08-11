@@ -1,19 +1,18 @@
 import { Card } from "./utility/Card.js"
 import { dialogContent, DialogStateEnum, toggleDialog } from "./utility/dialogHandler.js"
+import { Note } from "./utility/NotesManagement.js"
+import { createEmptyStatusElement } from "./utility/emptyState.js"
 import "./utility/darkModeHandler.js"
-
-// Function to create empty status element
-export function createEmptyStatusElement() {
-  const statusElement = document.createElement("div")
-  statusElement.textContent = "Notes is empty"
-  statusElement.className = "w-full text-center text-gray-500"
-  return statusElement
-}
 
 // FAB/Add note button action
 document.querySelector(".fab").addEventListener("click", () => toggleDialog(DialogStateEnum.CREATION))
 document.querySelector("nav div button").addEventListener("click", () => toggleDialog(DialogStateEnum.CREATION))
 
+// Listen to custom event and set the deleted note id inside Note class and toggle deletion dialog
+window.addEventListener("note:delete-request", event => {
+  Note.deletedNote.id = event.detail.id
+  toggleDialog(DialogStateEnum.DELETION)
+})
 
 // Load all notes data from the browser local storage
 let noteData = []

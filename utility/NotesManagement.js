@@ -1,4 +1,3 @@
-import { createEmptyStatusElement } from "../script"
 import { Card } from "./Card"
 
 export class Note {
@@ -33,10 +32,10 @@ export class Note {
         const currNoteId = sessionStorage.getItem("target")
         
         // Get note creation time
-        const timeCreated = JSON.parse(localStorage.getItem(currNote)).time
+        const timeCreated = JSON.parse(localStorage.getItem(currNoteId)).time
 
         // Save it to local storage
-        localStorage.setItem(currNote, JSON.stringify({id: currNoteId, title, time: timeCreated, content}))
+        localStorage.setItem(currNoteId, JSON.stringify({id: currNoteId, title, time: timeCreated, content}))
     }
 
     // Function to delete note

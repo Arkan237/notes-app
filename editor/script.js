@@ -1,6 +1,6 @@
 import "../utility/darkModeHandler"
 import { addButtonStateLayer, removeButtonStateLayer, handleRipple } from "../utility/effectHandler"
-// import { Note } from "../utility/NotesManagement"
+import { Note } from "../utility/NotesManagement"
 
 const titleBox = document.querySelector("main h1")
 const formattingBar = document.getElementsByClassName("formatting-bar")[0]
@@ -46,20 +46,6 @@ function toggleSaveBtn(isEnabled) {
     }
 }
 
-// Function to save note
-// TODO: Remove this function and use from the Note Class instead and fix the bug with the dialogHandler script
-// Fix idea: Use dynamic import using import() function in NotesManagement.js file
-function saveNote(title, content) {
-    // Get current note id from the session storage
-    const currNoteId = sessionStorage.getItem("target")
-        
-    // Get note creation time
-    const timeCreated = JSON.parse(localStorage.getItem(currNoteId)).time
-
-    // Save it to local storage
-    localStorage.setItem(currNoteId, JSON.stringify({id: currNoteId, title, time: timeCreated, content}))
-}
-
 // Detect any change from the editor area
 titleBox.addEventListener("input",toggleSaveBtn)
 titleBox.nextElementSibling.addEventListener("input",toggleSaveBtn)
@@ -67,19 +53,18 @@ titleBox.nextElementSibling.addEventListener("input",toggleSaveBtn)
 // Save the note when save button is clicked or user pressed Ctrl + S shortcut
 saveBtn.addEventListener("click", () => {
     // Save to local storage
-    saveNote(titleBox.innerHTML, titleBox.nextElementSibling.innerHTML)
+    Note.saveNote(titleBox.innerHTML, titleBox.nextElementSibling.innerHTML)
 
     // Return the save button state to disabled
     toggleSaveBtn(false)
 })
-
 window.addEventListener("keydown", e => {
     if (e.ctrlKey && e.key === "s") {
         // Prevent default browser action
         e.preventDefault()
 
         // Save to local storage
-        saveNote(titleBox.innerHTML, titleBox.nextElementSibling.innerHTML)
+        Note.saveNote(titleBox.innerHTML, titleBox.nextElementSibling.innerHTML)
         
         // Return the save button state to disabled
         toggleSaveBtn(false)
