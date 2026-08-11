@@ -1,10 +1,7 @@
 import "../utility/darkModeHandler"
-import { addButtonStateLayer, removeButtonStateLayer, handleRipple } from "../utility/effectHandler"
-import { Note } from "../utility/NotesManagement"
+import { saveBtn, titleBox, handleSave, inputHandler } from "../utility/saveHandler"
 
-const titleBox = document.querySelector("main h1")
 const formattingBar = document.getElementsByClassName("formatting-bar")[0]
-const saveBtn = document.getElementsByClassName("save")[0]
 const currentNote = JSON.parse(localStorage.getItem(sessionStorage.getItem("target")))
 
 // Function to re-placing formatting bar in mobile device when keyboard appear
@@ -22,52 +19,19 @@ function moveFormattingBar() {
     formattingBar.style.bottom = `${Math.max(0, keyboardHeight)}px`
 }
 
-// Function to toggle save button
-function toggleSaveBtn(isEnabled) {
-    if (isEnabled) {
-        // Make the action only run once
-        if (saveBtn.hasAttribute("disabled")) {
-            // Remove disabled atrribute
-            saveBtn.removeAttribute("disabled")
-            // Add ripple and hover state effect to save button
-            saveBtn.addEventListener("pointerdown",handleRipple) 
-            addButtonStateLayer(saveBtn)
-            // Add blinking save badge into the save button
-            saveBtn.firstElementChild.innerHTML = 'save <div class="size-2.5 rounded-full bg-primary absolute right-0 bottom-0 dark:bg-primary-dark"><div class="w-full h-full bg-primary rounded-full opacity-80 animate-ping dark:bg-primary-dark"></div></div>'
-        }
-    } else {
-        // Add disabled atrribute
-        saveBtn.setAttribute("disabled","")
-        // Remove ripple and hover state effect to save button
-        saveBtn.removeEventListener("pointerdown",handleRipple) 
-        removeButtonStateLayer(saveBtn)
-        // Remove blinking save badge from the save button
-        saveBtn.firstElementChild.innerHTML = "save"
-    }
-}
-
 // Detect any change from the editor area
-titleBox.addEventListener("input",toggleSaveBtn)
-titleBox.nextElementSibling.addEventListener("input",toggleSaveBtn)
+titleBox.addEventListener("input",inputHandler)
+titleBox.nextElementSibling.addEventListener("input",inputHandler)
 
 // Save the note when save button is clicked or user pressed Ctrl + S shortcut
-saveBtn.addEventListener("click", () => {
-    // Save to local storage
-    Note.saveNote(titleBox.innerHTML, titleBox.nextElementSibling.innerHTML)
-
-    // Return the save button state to disabled
-    toggleSaveBtn(false)
-})
+saveBtn.addEventListener("click",handleSave)
 window.addEventListener("keydown", e => {
     if (e.ctrlKey && e.key === "s") {
         // Prevent default browser action
         e.preventDefault()
 
-        // Save to local storage
-        Note.saveNote(titleBox.innerHTML, titleBox.nextElementSibling.innerHTML)
-        
-        // Return the save button state to disabled
-        toggleSaveBtn(false)
+        // Trigger note saving
+        handleSave()
     }
 })
 
