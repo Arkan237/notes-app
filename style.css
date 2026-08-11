@@ -14,6 +14,9 @@
     --color-tertiary-container: #FFBE97;
     --color-error-container: #FD795A;
     --color-surface-container: #F8ECDD;
+    --color-inverse-surface: #110E08;
+    --color-inverse-on-surface: #A39C92;
+    --color-inverse-primary: #F5CC81;
     
     /* Dark color token */
     --color-primary-dark: #E8C088;
@@ -25,7 +28,10 @@
     --color-tertiary-container-dark: #FEBA9A;
     --color-error-container-dark: #85230A;
     --color-surface-container-dark: #120D08;
-
+    --color-inverse-surface-dark: #FFF8F3;
+    --color-inverse-on-surface-dark: #5A544C;
+    --color-inverse-primary-dark: #745B2A;
+    
     /* Animation token */
     --ease-emphasized-accelerate: cubic-bezier(0.3, 0.0, 0.8, 0.15);
     --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1.0);

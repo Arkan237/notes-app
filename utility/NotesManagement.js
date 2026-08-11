@@ -1,4 +1,5 @@
 import { Card } from "./Card"
+import { createEmptyStatusElement } from "./emptyState"
 
 export class Note {
     // Note id for deletion

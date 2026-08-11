@@ -4,6 +4,7 @@
 @layer components {
     .formatting-bar {
         @apply w-full py-3 bg-white border-gray-500 flex justify-center items-center gap-2 fixed dark:bg-black lg:top-20 lg:border-b max-lg:bottom-0 max-lg:border-t;
+        anchor-name: --formatting-bar;
         
         button { @apply p-1 rounded-md flex justify-center items-center cursor-pointer dark:text-white; }
 
@@ -14,6 +15,16 @@
             input {
                 @apply opacity-0 size-0 absolute;
             }
+        }
+    }
+
+    .snack-bar { 
+        @apply fixed bottom-4 z-50 w-[calc(100%-2rem)] max-w-140 rounded-sm bg-inverse-surface px-4 py-3 text-sm text-inverse-on-surface shadow-lg dark:bg-inverse-surface-dark dark:text-inverse-on-surface-dark lg:left-1/2 lg:-translate-x-1/2;
+        
+        /* Place the snackbar above the formatting bar */
+        @variant max-lg {
+            position-anchor: --formatting-bar;
+            position-area: top;
         }
     }
 }
