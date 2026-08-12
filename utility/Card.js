@@ -32,6 +32,7 @@ export class Card {
     icon.className = 'material-symbols-outlined'
     icon.style.fontSize = '2rem'
     icon.textContent = 'delete'
+    icon.setAttribute("title","Delete note")
     button.appendChild(icon)
   
     button.addEventListener('click', e => {

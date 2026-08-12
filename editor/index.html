@@ -10,22 +10,22 @@
 <body>
     <nav>
         <header class="flex justify-center items-center gap-2">
-            <button class="size-8 rounded-full aspect-square flex justify-center items-center cursor-pointer"><span class="material-symbols-outlined">arrow_back</span></button>
+            <button class="size-8 rounded-full aspect-square flex justify-center items-center cursor-pointer" title="Back to homepage"><span class="material-symbols-outlined">arrow_back</span></button>
             <span>Notes</span>
         </header>
         <div>
-            <button class="save" disabled><span class="material-symbols-outlined relative">save</span></button>
+            <button class="save" title="Save note" disabled><span class="material-symbols-outlined relative">save</span></button>
             <button><span class="material-symbols-outlined">dark_mode</span></button>
         </div>            
     </nav>
     <div class="formatting-bar">
-        <button><span class="material-symbols-outlined">format_bold</span></button>
-        <button><span class="material-symbols-outlined">format_italic</span></button>
-        <button><span class="material-symbols-outlined">format_underlined</span></button>
-        <button><span class="material-symbols-outlined">add</span></button>
+        <button title="Bold text"><span class="material-symbols-outlined">format_bold</span></button>
+        <button title="Italic text"><span class="material-symbols-outlined">format_italic</span></button>
+        <button title="Underline text"><span class="material-symbols-outlined">format_underlined</span></button>
+        <button title="Increase font size"><span class="material-symbols-outlined">add</span></button>
         <input name="font-size" value="16">
-        <button><span class="material-symbols-outlined">remove</span></button>
-        <label class="border dark:border-white">
+        <button title="Decrease font size"><span class="material-symbols-outlined">remove</span></button>
+        <label class="border dark:border-white" title="Set font color">
             <span class="material-symbols-outlined">format_color_text</span>
             <input type="color" name="font-color">
         </label>

@@ -22,7 +22,13 @@ function changeDefaultInputColor() {
 // Load the theme from the session storage
 const currentTheme = sessionStorage.getItem("theme") || ""
 if (currentTheme) {
-  button.firstElementChild.innerHTML = (currentTheme === "light") ? "dark_mode" : "light_mode"
+  if (currentTheme === "light") {
+    button.firstElementChild.innerHTML = "dark_mode"
+    button.setAttribute("title","Switch to dark mode")
+  } else {
+    button.firstElementChild.innerHTML = "light_mode"
+    button.setAttribute("title","Switch to light mode")
+  }
   html.className = currentTheme
 }
 
@@ -33,9 +39,11 @@ button.addEventListener("click", e => {
   parent.addEventListener("transitionend", () => {
     if (e.target.innerHTML === "dark_mode") {
       e.target.innerHTML = "light_mode"
+      e.target.setAttribute("title","Switch to light mode")
       html.className = "dark"
     } else {
       e.target.innerHTML = "dark_mode"
+      e.target.setAttribute("title","Switch to dark mode")
       html.className = "light"
     }
     parent.classList.remove("rotate-180","opacity-0")
