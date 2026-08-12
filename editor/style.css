@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @import "../style.css";
 
+@layer base {
+    ul,ol {margin-left: --spacing(4);}
+    ul {list-style-type: disc;}
+    ol {list-style-type: decimal;}
+}
+
 @layer components {
     .formatting-bar {
         @apply w-full py-3 bg-white border-gray-500 flex justify-center items-center gap-2 fixed dark:bg-black lg:top-20 lg:border-b max-lg:bottom-0 max-lg:border-t;
