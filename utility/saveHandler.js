@@ -1,5 +1,6 @@
 import { addButtonStateLayer, removeButtonStateLayer, handleRipple } from "../utility/effectHandler"
 import { Note } from "../utility/NotesManagement"
+import { SnackBar } from "./SnackBar";
 
 // DOM Elements
 const saveBtn = document.getElementsByClassName("save")[0]
@@ -45,12 +46,14 @@ function handleSave() {
         // Return the save button state to disabled
         toggleSaveBtn()
 
+        // Show the snack bar
+        new SnackBar("Note saved successfully")
+
         // Remove beforeUnload event
         window.onbeforeunload = null
     } else {
         // Show warning to user
-        // TODO: Change this to use snackbar instead
-        alert("Unable to save note")
+        new SnackBar("Unable to save note")
 
         // Return the focus back to the titleBox component
         titleBox.focus()

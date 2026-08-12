@@ -19,7 +19,7 @@
     }
 
     .snack-bar { 
-        @apply fixed bottom-4 z-50 w-[calc(100%-2rem)] max-w-140 rounded-sm bg-inverse-surface px-4 py-3 text-sm text-inverse-on-surface shadow-lg dark:bg-inverse-surface-dark dark:text-inverse-on-surface-dark lg:left-1/2 lg:-translate-x-1/2;
+        @apply fixed bottom-4 z-50 w-[calc(100%-2rem)] max-w-140 rounded-sm bg-inverse-surface px-4 py-3 text-sm text-inverse-on-surface shadow-lg dark:bg-inverse-surface-dark dark:text-inverse-on-surface-dark origin-bottom scale-y-0 transition duration-500 ease-standard lg:left-1/2 lg:-translate-x-1/2;
         
         /* Place the snackbar above the formatting bar */
         @variant max-lg {
