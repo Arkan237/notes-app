@@ -36,34 +36,37 @@ function toggleSaveBtn() {
 
 // Function to trigger note saving
 function handleSave() {
-    // Check if the title isn't empty
-    if (titleBox.innerHTML !== "<br>") {
-        // Change back isNotSaved state to false
-        isNotSaved = false
-
-        // Save to local storage
-        Note.saveNote(titleBox.innerHTML, titleBox.nextElementSibling.innerHTML)
-
-        // Return the save button state to disabled
-        toggleSaveBtn()
-
-        // Disable redo button also
-        toggleUndoRedo(HistoryEnum.REDO, true)
-
-        // Clear redo stack
-        historyState.redoStack.length = 0
-
-        // Show the snack bar
-        new SnackBar("Note saved successfully")
-
-        // Remove beforeUnload event
-        window.onbeforeunload = null
-    } else {
-        // Show warning to user
-        new SnackBar("Unable to save note")
-
-        // Return the focus back to the titleBox component
-        titleBox.focus()
+    // Only run when save button is enabled
+    if (!saveBtn.disabled) {
+        // Check if the title isn't empty
+        if (titleBox.innerHTML !== "<br>") {
+            // Change back isNotSaved state to false
+            isNotSaved = false
+    
+            // Save to local storage
+            Note.saveNote(titleBox.innerHTML, titleBox.nextElementSibling.innerHTML)
+    
+            // Return the save button state to disabled
+            toggleSaveBtn()
+    
+            // Disable redo button also
+            toggleUndoRedo(HistoryEnum.REDO, true)
+    
+            // Clear redo stack
+            historyState.redoStack.length = 0
+    
+            // Show the snack bar
+            new SnackBar("Note saved successfully")
+    
+            // Remove beforeUnload event
+            window.onbeforeunload = null
+        } else {
+            // Show warning to user
+            new SnackBar("Unable to save note")
+    
+            // Return the focus back to the titleBox component
+            titleBox.focus()
+        }
     }
 }
 
