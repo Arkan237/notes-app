@@ -36,21 +36,31 @@ window.addEventListener("keydown", e => {
     }
 })
 
+/* TODO: Fix the undo and redo bug 
+Idea: See what happened into the undo and redo stack before undo and redo. Use external button to do it and bind it with some function to log the stack into console and see how the mechanism work
+*/
 // Undo change when undo effect triggered
 document.addEventListener("undo", () => {
     // Copy last element of undo stack into redo stack
     historyState.redo = historyState.undoStack.at(-1)
-
+    
     // Toggle redo button
     toggleUndoRedo(HistoryEnum.REDO, false)
-
+    
     // Undo action function
     const undoAction = value => {
         // Restore last change from undo stack
         if (Object.keys(value)[0] === "title") titleBox.innerHTML = value.title
-        else titleBox.nextElementSibling.innerHTML = value.content
+        else {
+            titleBox.nextElementSibling.innerHTML = value.content
+            console.log(value.content)
+        }
         // Remove the last change from the stack
         historyState.undoStack.pop()
+        console.log("Undo stack after")
+        console.log(historyState.undoStack)
+        console.log("Redo stack after")
+        console.log(historyState.redoStack)
     }
 
     // Check if undo stack has only two element
@@ -78,9 +88,14 @@ document.addEventListener("redo", () => {
     const value = historyState.redoStack.at(-1)
     if (Object.keys(value)[0] === "title") titleBox.innerHTML = value.title
     else titleBox.nextElementSibling.innerHTML = value.content
+
     // Remove the last change from the stack
     historyState.redoStack.pop()
-    
+    console.log("Undo stack after")
+    console.log(historyState.undoStack)
+    console.log("Redo stack after")
+    console.log(historyState.redoStack)
+
     // Disable redo button if redo stack is empty
     if (!historyState.redoStack.length) toggleUndoRedo(HistoryEnum.REDO, true)
 })

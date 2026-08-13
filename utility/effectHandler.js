@@ -35,9 +35,10 @@ function handlePointerEnter(e) {
 }
 
 function handlePointerLeave(e) {
-    const button = e.target
-    const stateLayer = button.querySelector('.button-state-layer')
-    if (stateLayer) stateLayer.remove()
+  const button = e.target || e
+  try {
+    button.querySelector('.button-state-layer').remove()
+  } catch (error) {return}
 }
 
 export function addButtonStateLayer(button) {
@@ -48,6 +49,7 @@ export function addButtonStateLayer(button) {
 export function removeButtonStateLayer(button) {
   button.removeEventListener('pointerenter', handlePointerEnter)
   button.removeEventListener('pointerleave', handlePointerLeave)
+  handlePointerLeave(button)
 }
 
 export function handleRipple(e) {
