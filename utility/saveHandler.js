@@ -1,5 +1,6 @@
 import { addButtonStateLayer, removeButtonStateLayer, handleRipple } from "../utility/effectHandler"
 import { Note } from "../utility/NotesManagement"
+import { HistoryEnum, historyState, setUndoStackDebouce, toggleUndoRedo } from "./historyHandler";
 import { SnackBar } from "./SnackBar";
 
 // DOM Elements
@@ -46,6 +47,12 @@ function handleSave() {
         // Return the save button state to disabled
         toggleSaveBtn()
 
+        // Disable redo button also
+        toggleUndoRedo(HistoryEnum.REDO, true)
+
+        // Clear redo stack
+        historyState.redoStack.length = 0
+
         // Show the snack bar
         new SnackBar("Note saved successfully")
 
@@ -61,9 +68,15 @@ function handleSave() {
 }
 
 // inputHandler function
-function inputHandler() {
+function inputHandler(e) {
     // Change isNotSaved state to true
     isNotSaved = true
+
+    // Push changes into undo stack with debounce
+    setUndoStackDebouce({[(e.target.tagName === "H1" ? "title" : "content")]: e.target.innerHTML})
+
+    // Toggle undo button
+    toggleUndoRedo(HistoryEnum.UNDO, false)
 
     // Call toggleSaveBtn() function
     toggleSaveBtn()

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap&icons_name=arrow_back,dark_mode,light_mode,format_bold,format_italic,format_underlined,add,remove,format_color_text,save">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap&icons_name=arrow_back,dark_mode,light_mode,format_bold,format_italic,format_underlined,add,remove,format_color_text,save,undo,redo">
     <title>Edit page</title>
 </head>
 <body>
@@ -14,6 +14,8 @@
             <span>Notes</span>
         </header>
         <div>
+            <button class="undo" title="Undo" disabled><span class="material-symbols-outlined relative">undo</span></button>
+            <button class="redo" title="Redo" disabled><span class="material-symbols-outlined relative">redo</span></button>
             <button class="save" title="Save note" disabled><span class="material-symbols-outlined relative">save</span></button>
             <button><span class="material-symbols-outlined">dark_mode</span></button>
         </div>            

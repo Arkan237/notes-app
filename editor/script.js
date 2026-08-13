@@ -1,5 +1,6 @@
 import "../utility/darkModeHandler"
 import { saveBtn, titleBox, handleSave, inputHandler } from "../utility/saveHandler"
+import { HistoryEnum, historyState, toggleUndoRedo } from "../utility/historyHandler"
 
 const formattingBar = document.getElementsByClassName("formatting-bar")[0]
 const currentNote = JSON.parse(localStorage.getItem(sessionStorage.getItem("target")))
@@ -35,6 +36,55 @@ window.addEventListener("keydown", e => {
     }
 })
 
+// Undo change when undo effect triggered
+document.addEventListener("undo", () => {
+    // Copy last element of undo stack into redo stack
+    historyState.redo = historyState.undoStack.at(-1)
+
+    // Toggle redo button
+    toggleUndoRedo(HistoryEnum.REDO, false)
+
+    // Undo action function
+    const undoAction = value => {
+        // Restore last change from undo stack
+        if (Object.keys(value)[0] === "title") titleBox.innerHTML = value.title
+        else titleBox.nextElementSibling.innerHTML = value.content
+        // Remove the last change from the stack
+        historyState.undoStack.pop()
+    }
+
+    // Check if undo stack has only two element
+    // If yes, refer to the first element
+    if (historyState.undoStack.length === 2) {
+        const type = Object.keys(historyState.undoStack.at(-1))[0]
+        const firstElement = historyState.undoStack.at(-2)
+        undoAction({[type] : (type === "title" ? firstElement.title : firstElement.content)})
+    // If not, refer to the last element
+    } else undoAction(historyState.undoStack.at(-1))
+    
+    // Disable undo button if undo stack only have one element
+    if (historyState.undoStack.length === 1) toggleUndoRedo(HistoryEnum.UNDO, true)
+})
+
+// Redo change when undo effect triggered
+document.addEventListener("redo", () => {
+    // Copy last element of redo stack into undo stack
+    historyState.undo = historyState.redoStack.at(-1)
+
+    // Toggle undo button
+    toggleUndoRedo(HistoryEnum.UNDO, false)
+    
+    // Restore the last change from the redo stack
+    const value = historyState.redoStack.at(-1)
+    if (Object.keys(value)[0] === "title") titleBox.innerHTML = value.title
+    else titleBox.nextElementSibling.innerHTML = value.content
+    // Remove the last change from the stack
+    historyState.redoStack.pop()
+    
+    // Disable redo button if redo stack is empty
+    if (!historyState.redoStack.length) toggleUndoRedo(HistoryEnum.REDO, true)
+})
+
 // Return to home screen when back button is pressed
 document.querySelector("nav header button").addEventListener("click", () => history.back())
 
@@ -46,6 +96,9 @@ titleBox.innerHTML = currentNote.title
 
 // Fill the content box based on the data from the local storage
 titleBox.nextElementSibling.innerHTML = currentNote.content
+
+// Put current title and content into undo stack
+historyState.undo = {title: currentNote.title, content: currentNote.content}
 
 // Move the formattingBar when the visual viewport changes size or when moved/scrolled in tablet or mobile screen
 if (window.innerWidth < 1024) {
