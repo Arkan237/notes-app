@@ -2,6 +2,7 @@ import "../utility/darkModeHandler"
 import { saveBtn, titleBox, handleSave, inputHandler } from "../utility/saveHandler"
 import { HistoryEnum, historyState, toggleUndoRedo } from "../utility/historyHandler"
 import { getCursorPosition, setCursorPosition } from "../utility/cursorHander"
+import "../utility/devMode"
 
 const formattingBar = document.getElementsByClassName("formatting-bar")[0]
 const currentNote = JSON.parse(localStorage.getItem(sessionStorage.getItem("target")))
