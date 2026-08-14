@@ -1,5 +1,6 @@
 import { addButtonStateLayer, removeButtonStateLayer, handleRipple } from "../utility/effectHandler"
 import { Note } from "../utility/NotesManagement"
+import { getCursorPosition } from "./cursorHander";
 import { HistoryEnum, historyState, setUndoStackDebouce, toggleUndoRedo } from "./historyHandler";
 import { SnackBar } from "./SnackBar";
 
@@ -76,7 +77,7 @@ function inputHandler(e) {
     isNotSaved = true
 
     // Push changes into undo stack with debounce
-    setUndoStackDebouce({[(e.target.tagName === "H1" ? "title" : "content")]: e.target.innerHTML})
+    setUndoStackDebouce({[(e.target.tagName === "H1" ? "title" : "content")]: e.target.innerHTML, cursor: getCursorPosition(e.target)})
 
     // Clear redo stack
     historyState.redoStack.length = 0

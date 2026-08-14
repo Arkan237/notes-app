@@ -1,6 +1,7 @@
 import "../utility/darkModeHandler"
 import { saveBtn, titleBox, handleSave, inputHandler } from "../utility/saveHandler"
 import { HistoryEnum, historyState, toggleUndoRedo } from "../utility/historyHandler"
+import { getCursorPosition, setCursorPosition } from "../utility/cursorHander"
 
 const formattingBar = document.getElementsByClassName("formatting-bar")[0]
 const currentNote = JSON.parse(localStorage.getItem(sessionStorage.getItem("target")))
@@ -41,8 +42,18 @@ document.addEventListener("undo", () => {
     // Undo action function
     const undoAction = value => {
         // Restore last change from undo stack
-        if (Object.keys(value)[0] === "title") titleBox.innerHTML = value.title
-        else titleBox.nextElementSibling.innerHTML = value.content
+        if (Object.keys(value)[0] === "title") {
+            // Set title box value
+            titleBox.innerHTML = value.title
+            // Move the cursor from the last position
+            setCursorPosition(titleBox, value.cursor)
+        } else {
+            // Set content value
+            titleBox.nextElementSibling.innerHTML = value.content
+            // Move the cursor from the last position
+            if (value.cursor) setCursorPosition(titleBox.nextElementSibling, value.cursor)
+        }
+
         // Move the last change into redo stack 
         historyState.redo = historyState.undoStack.pop()
     }
@@ -53,7 +64,7 @@ document.addEventListener("undo", () => {
     if (historyState.undoStack.length === 2) {
         const type = Object.keys(historyState.undoStack.at(-1))[0]
         const firstElement = historyState.undoStack.at(-2)
-        undoAction({[type] : (type === "title" ? firstElement.title : firstElement.content)})
+        undoAction({[type] : (type === "title" ? firstElement.title : firstElement.content), cursor: (type === "title" ? firstElement.title.length : ((firstElement.content === "<br>") ? 0 : firstElement.content.length))})
     } else undoAction(historyState.undoStack.at(-2))
     
     // Toggle redo button
@@ -67,8 +78,19 @@ document.addEventListener("undo", () => {
 document.addEventListener("redo", () => {
     // Restore the last change from the redo stack
     const value = historyState.redoStack.at(-1)
-    if (Object.keys(value)[0] === "title") titleBox.innerHTML = value.title
-    else titleBox.nextElementSibling.innerHTML = value.content
+    if (Object.keys(value)[0] === "title") {
+        // Set title box value
+        titleBox.innerHTML = value.title
+        
+        // Move the cursor from the last position
+        setCursorPosition(titleBox, value.cursor)
+    } else {
+        // Set content value
+        titleBox.nextElementSibling.innerHTML = value.content
+        
+        // Move the cursor from the last position
+        if (value.cursor) setCursorPosition(titleBox.nextElementSibling, value.cursor)
+    }
     
     // Move the last change into undo stack
     historyState.undo = historyState.redoStack.pop()
