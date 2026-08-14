@@ -1,5 +1,5 @@
 import "../utility/darkModeHandler"
-import { saveBtn, titleBox, handleSave, inputHandler } from "../utility/saveHandler"
+import { saveBtn, titleBox, handleSave, inputHandler, markToSave } from "../utility/saveHandler"
 import { HistoryEnum, historyState, toggleUndoRedo } from "../utility/historyHandler"
 import { detectCursorChanged, getCursorPosition, setCursorPosition } from "../utility/cursorHander"
 import "../utility/devMode"
@@ -80,6 +80,9 @@ document.addEventListener("undo", () => {
     
     // Toggle redo button
     toggleUndoRedo(HistoryEnum.REDO, false)
+
+    // Mark note for saving after undo
+    markToSave()
     
     // Disable undo button if undo stack only have one element
     if (historyState.undoStack.length === 1) toggleUndoRedo(HistoryEnum.UNDO, true)

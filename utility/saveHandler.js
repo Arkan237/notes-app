@@ -71,11 +71,20 @@ function handleSave() {
     }
 }
 
-// inputHandler function
-function inputHandler(e) {
+// Function to mark the note for saving
+function markToSave() {
     // Change isNotSaved state to true
     isNotSaved = true
+    
+    // Call toggleSaveBtn() function
+    toggleSaveBtn()
+    
+    // Prevent user from leaving editor page before save
+    window.onbeforeunload = e => e.preventDefault()
+}
 
+// inputHandler function
+function inputHandler(e) {
     // Push changes into undo stack with debounce
     setUndoStackDebouce({[(e.target.tagName === "H1" ? "title" : "content")]: e.target.innerHTML, cursor: getCursorPosition(e.target)})
 
@@ -86,12 +95,9 @@ function inputHandler(e) {
     toggleUndoRedo(HistoryEnum.UNDO, false)
     toggleUndoRedo(HistoryEnum.REDO, true)
     
-    // Call toggleSaveBtn() function
-    toggleSaveBtn()
-
-    // Prevent user from leaving editor page before save
-    window.onbeforeunload = e => e.preventDefault()
+    // Mark note for saving
+    markToSave()
 }
 
 // Export all required stuffs
-export {saveBtn, titleBox, handleSave, inputHandler}
+export {saveBtn, titleBox, handleSave, inputHandler, markToSave}
