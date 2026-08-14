@@ -1,7 +1,7 @@
 import "../utility/darkModeHandler"
 import { saveBtn, titleBox, handleSave, inputHandler } from "../utility/saveHandler"
 import { HistoryEnum, historyState, toggleUndoRedo } from "../utility/historyHandler"
-import { getCursorPosition, setCursorPosition } from "../utility/cursorHander"
+import { detectCursorChanged, getCursorPosition, setCursorPosition } from "../utility/cursorHander"
 import "../utility/devMode"
 
 const formattingBar = document.getElementsByClassName("formatting-bar")[0]
@@ -38,6 +38,15 @@ window.addEventListener("keydown", e => {
     }
 })
 
+// Set current cursor position into undo stack if undo stack is only has one element
+function handleFocus(e) {
+    detectCursorChanged(e.target, cursorPos => {
+        if (historyState.undoStack.length === 1) historyState.undoStack[0].cursor = cursorPos
+    }) 
+}
+titleBox.addEventListener("focus", handleFocus)
+titleBox.nextElementSibling.addEventListener("focus", handleFocus)
+
 // Undo change when undo effect triggered
 document.addEventListener("undo", () => {
     // Undo action function
@@ -52,7 +61,8 @@ document.addEventListener("undo", () => {
             // Set content value
             titleBox.nextElementSibling.innerHTML = value.content
             // Move the cursor from the last position
-            if (value.cursor) setCursorPosition(titleBox.nextElementSibling, value.cursor)
+            // if (value.cursor) setCursorPosition(titleBox.nextElementSibling, value.cursor)
+            setCursorPosition(titleBox.nextElementSibling, value.cursor)
         }
 
         // Move the last change into redo stack 
@@ -65,7 +75,7 @@ document.addEventListener("undo", () => {
     if (historyState.undoStack.length === 2) {
         const type = Object.keys(historyState.undoStack.at(-1))[0]
         const firstElement = historyState.undoStack.at(-2)
-        undoAction({[type] : (type === "title" ? firstElement.title : firstElement.content), cursor: (type === "title" ? firstElement.title.length : ((firstElement.content === "<br>") ? 0 : firstElement.content.length))})
+        undoAction({[type] : (type === "title" ? firstElement.title : firstElement.content), cursor: firstElement.cursor})
     } else undoAction(historyState.undoStack.at(-2))
     
     // Toggle redo button

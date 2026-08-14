@@ -44,3 +44,12 @@ export function setCursorPosition(element, position) {
   selection.removeAllRanges();
   selection.addRange(range);
 }
+
+export function detectCursorChanged(editor, action) {
+  function handleSelectionChange() {
+    const position = getCursorPosition(editor)
+    if (position !== null) action(position)
+  }
+  document.addEventListener('selectionchange', handleSelectionChange);
+  editor.addEventListener('input',() => document.removeEventListener('selectionchange', handleSelectionChange))
+}
