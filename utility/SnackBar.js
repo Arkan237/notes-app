@@ -52,7 +52,7 @@ export class SnackBar {
             // Create new snack bar element
             const snackBar = this.#createSnackBar()
 
-            // 
+            // Run the animation immediately before next render
             requestAnimationFrame(() => snackBar.classList.add("scale-y-100"))
         }
         else {

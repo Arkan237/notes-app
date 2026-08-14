@@ -78,9 +78,13 @@ function inputHandler(e) {
     // Push changes into undo stack with debounce
     setUndoStackDebouce({[(e.target.tagName === "H1" ? "title" : "content")]: e.target.innerHTML})
 
-    // Toggle undo button
+    // Clear redo stack
+    historyState.redoStack.length = 0
+    
+    // Toggle undo & redo button
     toggleUndoRedo(HistoryEnum.UNDO, false)
-
+    toggleUndoRedo(HistoryEnum.REDO, true)
+    
     // Call toggleSaveBtn() function
     toggleSaveBtn()
 
