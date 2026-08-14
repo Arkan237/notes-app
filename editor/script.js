@@ -36,41 +36,28 @@ window.addEventListener("keydown", e => {
     }
 })
 
-/* TODO: Fix the undo and redo bug 
-Idea: See what happened into the undo and redo stack before undo and redo. Use external button to do it and bind it with some function to log the stack into console and see how the mechanism work
-*/
 // Undo change when undo effect triggered
 document.addEventListener("undo", () => {
-    // Copy last element of undo stack into redo stack
-    historyState.redo = historyState.undoStack.at(-1)
-    
-    // Toggle redo button
-    toggleUndoRedo(HistoryEnum.REDO, false)
-    
     // Undo action function
     const undoAction = value => {
         // Restore last change from undo stack
         if (Object.keys(value)[0] === "title") titleBox.innerHTML = value.title
-        else {
-            titleBox.nextElementSibling.innerHTML = value.content
-            console.log(value.content)
-        }
-        // Remove the last change from the stack
-        historyState.undoStack.pop()
-        console.log("Undo stack after")
-        console.log(historyState.undoStack)
-        console.log("Redo stack after")
-        console.log(historyState.redoStack)
+        else titleBox.nextElementSibling.innerHTML = value.content
+        // Move the last change into redo stack 
+        historyState.redo = historyState.undoStack.pop()
     }
 
     // Check if undo stack has only two element
-    // If yes, refer to the first element
+    // If yes, refer the key from the last element
+    // If not, refer the key from one element behind last
     if (historyState.undoStack.length === 2) {
         const type = Object.keys(historyState.undoStack.at(-1))[0]
         const firstElement = historyState.undoStack.at(-2)
         undoAction({[type] : (type === "title" ? firstElement.title : firstElement.content)})
-    // If not, refer to the last element
-    } else undoAction(historyState.undoStack.at(-1))
+    } else undoAction(historyState.undoStack.at(-2))
+    
+    // Toggle redo button
+    toggleUndoRedo(HistoryEnum.REDO, false)
     
     // Disable undo button if undo stack only have one element
     if (historyState.undoStack.length === 1) toggleUndoRedo(HistoryEnum.UNDO, true)
@@ -78,23 +65,16 @@ document.addEventListener("undo", () => {
 
 // Redo change when undo effect triggered
 document.addEventListener("redo", () => {
-    // Copy last element of redo stack into undo stack
-    historyState.undo = historyState.redoStack.at(-1)
-
-    // Toggle undo button
-    toggleUndoRedo(HistoryEnum.UNDO, false)
-    
     // Restore the last change from the redo stack
     const value = historyState.redoStack.at(-1)
     if (Object.keys(value)[0] === "title") titleBox.innerHTML = value.title
     else titleBox.nextElementSibling.innerHTML = value.content
+    
+    // Move the last change into undo stack
+    historyState.undo = historyState.redoStack.pop()
 
-    // Remove the last change from the stack
-    historyState.redoStack.pop()
-    console.log("Undo stack after")
-    console.log(historyState.undoStack)
-    console.log("Redo stack after")
-    console.log(historyState.redoStack)
+    // Toggle undo button
+    toggleUndoRedo(HistoryEnum.UNDO, false)
 
     // Disable redo button if redo stack is empty
     if (!historyState.redoStack.length) toggleUndoRedo(HistoryEnum.REDO, true)
