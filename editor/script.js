@@ -1,11 +1,13 @@
 import "../utility/darkModeHandler"
+import { Note } from "../utility/NotesManagement"
 import { saveBtn, titleBox, handleSave, inputHandler, markToSave } from "../utility/saveHandler"
 import { HistoryEnum, historyState, toggleUndoRedo } from "../utility/historyHandler"
 import { detectCursorChanged, getCursorPosition, setCursorPosition } from "../utility/cursorHander"
 import "../utility/devMode"
+import { lockBtn, toggleEditLock } from "../utility/lockHander"
 
 const formattingBar = document.getElementsByClassName("formatting-bar")[0]
-const currentNote = JSON.parse(localStorage.getItem(sessionStorage.getItem("target")))
+const currentNote = Note.currentNote
 
 // Function to re-placing formatting bar in mobile device when keyboard appear
 function moveFormattingBar() {
@@ -21,6 +23,9 @@ function moveFormattingBar() {
     // Move the formatting bar on top of the keyboard
     formattingBar.style.bottom = `${Math.max(0, keyboardHeight)}px`
 }
+
+// Lock the note when lock button is clicked
+lockBtn.addEventListener("click", toggleEditLock)
 
 // Detect any change from the editor area
 titleBox.addEventListener("input",inputHandler)
@@ -121,6 +126,9 @@ document.querySelector("nav header button").addEventListener("click", () => hist
 
 // Change font color icon color into the current color input value
 document.querySelector(".formatting-bar label input").addEventListener("change", e => e.target.previousElementSibling.style.color = e.target.value)
+
+// Change locked button icon based on the locked status
+lockBtn.firstElementChild.innerHTML = (Note.currentNote.locked) ? "lock_open_right" : "lock"
 
 // Change the title box based on the actual note title
 titleBox.innerHTML = currentNote.title

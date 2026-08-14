@@ -3,14 +3,15 @@
 import { getCursorPosition } from "./cursorHander"
 import { historyState } from "./historyHandler"
 import { titleBox } from "./saveHandler"
+import { Note } from "./NotesManagement"
 
 let devMode = false
 function toggleDevMode() {
-    const handleClick = () => alert("You're in developer mode!\nOnly intended for development purpose.\nOption: \nAlt + 1: Log all\nAlt + 2: Log undo stack\nAlt + 3: Log redo stack\nAlt + 4: Log cursor position")
+    const handleClick = () => alert("You're in developer mode!\nOnly intended for development purpose.\nOption: \nAlt + 1: Log all\nAlt + 2: Log undo stack\nAlt + 3: Log redo stack\nAlt + 4: Log cursor position\nAlt + 5: Log current note object")
     if (!devMode) {
         const element = document.createElement("div")
         element.textContent = "⚠️ Dev Mode"
-        element.className = "dev-mode fixed bottom-5 left-5 px-5 py-2 bg-amber-400 cursor-pointer"
+        element.className = "dev-mode fixed bottom-5 left-5 px-5 py-2 font-bold bg-amber-400 cursor-pointer"
         document.body.appendChild(element)
         element.addEventListener("click", handleClick)
         window.addEventListener("keydown",handleKeydown)
@@ -38,12 +39,18 @@ function logCursorPos() {
     console.log(`Cursor position (content area): ${getCursorPosition(titleBox.nextElementSibling)}`)
 }
 
+function logCurrentNote() {
+    console.log("Current note object:")
+    console.log(Note.currentNote)
+}
+
 function handleKeydown(e) {
     if (e.altKey && e.key === "1") {
         e.preventDefault()
         logUndoStack()
         logRedoStack()
         logCursorPos()
+        logCurrentNote()
     } else if (e.altKey && e.key === "2") {
         e.preventDefault()
         logUndoStack()
@@ -53,6 +60,10 @@ function handleKeydown(e) {
     } else if (e.altKey && e.key === "4") {
         e.preventDefault()
         logCursorPos()
+
+    } else if (e.altKey && e.key === "5") {
+        e.preventDefault()
+        logCurrentNote()
     }
 }
 

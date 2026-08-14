@@ -5,6 +5,9 @@ export class Note {
     // Note id for deletion
     static deletedNote = {id: 0}
 
+    // Currently opened note
+    static currentNote = JSON.parse(localStorage.getItem(sessionStorage.getItem("target")))
+
     constructor(title) {
         // Add new notes on instance inisialization
         this.#addNewNotes(title)
@@ -27,16 +30,28 @@ export class Note {
         localStorage.setItem(card.id, JSON.stringify({title: card.title, time: card.time, content: ""}))
     }
 
+    // Function to set note attributes
+    static setNote({title, content, editTime, locked} = {}) {
+        const updated = {
+            id: Note.currentNote.id,
+            title: title ?? Note.currentNote.title,
+            time: editTime ?? Note.currentNote.time,
+            content: content ?? Note.currentNote.content,
+            locked: typeof locked === 'boolean' ? locked : Note.currentNote.locked,
+        }
+
+        // Update in-memory state and persist
+        Note.currentNote = updated
+        localStorage.setItem(updated.id, JSON.stringify(updated))
+    }
+
     // Function to save note
     static saveNote(title, content) {
-        // Get current note id from the session storage
-        const currNoteId = sessionStorage.getItem("target")
-        
         // Get note creation time
-        const timeCreated = JSON.parse(localStorage.getItem(currNoteId)).time
+        const timeCreated = Note.currentNote.time
 
         // Save it to local storage
-        localStorage.setItem(currNoteId, JSON.stringify({id: currNoteId, title, time: timeCreated, content}))
+        localStorage.setItem(Note.currentNote.id, JSON.stringify({id: Note.currentNote.id, title, time: timeCreated, content}))
     }
 
     // Function to delete note
