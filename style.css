@@ -4,6 +4,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+    /* Display font */
+    --font-roboto: "Roboto", sans-serif;
+
     /* Light color token */
     --color-primary: #785A1B;
     --color-secondary: #6D5D40;
@@ -38,12 +41,7 @@
     --ease-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
 }
 
-* {
-    font-family: "Roboto", sans-serif;
-    user-select: none;
-}
-
-body { @apply mt-20 dark:bg-black }
+body { @apply font-roboto select-none mt-20 dark:bg-black }
 
 .ripple-effect {
     position: absolute;

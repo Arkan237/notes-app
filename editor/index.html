@@ -17,7 +17,7 @@
             <button class="undo" title="Undo" disabled><span class="material-symbols-outlined relative">undo</span></button>
             <button class="redo" title="Redo" disabled><span class="material-symbols-outlined relative">redo</span></button>
             <button class="save" title="Save note" disabled><span class="material-symbols-outlined relative">save</span></button>
-            <button class="editing-lock" title="Lock this note"><span class="material-symbols-outlined relative">lock</span></button>
+            <button class="editing-lock" title="Lock this note"><span class="material-symbols-outlined relative"></span></button>
             <button><span class="material-symbols-outlined">dark_mode</span></button>
         </div>            
     </nav>
@@ -33,9 +33,9 @@
             <input type="color" name="font-color">
         </label>
     </div>
-    <main class="w-full h-[calc(100vh-(--spacing(34.25)))] p-6 lg:mt-34.25">
-        <h1 class="text-3xl font-bold border-b w-fit max-w-240 pb-1.5 mb-3 outline-0 dark:text-white dark:border-b-white" contenteditable="true"></h1>
-        <div class="min-h-[calc(100%-43px)] outline-0 dark:text-white" contenteditable="true"></div>
+    <main class="w-full h-[calc(100vh-(--spacing(34.25)))] p-6 lg:mt-34.25 select-text">
+        <h1 class="text-3xl font-bold border-b w-fit max-w-240 pb-1.5 mb-3 outline-0 dark:text-white dark:border-b-white" contenteditable="false"></h1>
+        <div class="min-h-[calc(100%-43px)] outline-0 dark:text-white" contenteditable="false"></div>
     </main>
     <script type="module" src="script.js"></script>
 </body>

@@ -4,7 +4,7 @@ import { saveBtn, titleBox, handleSave, inputHandler, markToSave } from "../util
 import { HistoryEnum, historyState, toggleUndoRedo } from "../utility/historyHandler"
 import { detectCursorChanged, getCursorPosition, setCursorPosition } from "../utility/cursorHander"
 import "../utility/devMode"
-import { lockBtn, toggleEditLock } from "../utility/lockHander"
+import { lockBtn, toggleContentEditable, toggleEditLock } from "../utility/lockHander"
 
 const formattingBar = document.getElementsByClassName("formatting-bar")[0]
 const currentNote = Note.currentNote
@@ -127,8 +127,16 @@ document.querySelector("nav header button").addEventListener("click", () => hist
 // Change font color icon color into the current color input value
 document.querySelector(".formatting-bar label input").addEventListener("change", e => e.target.previousElementSibling.style.color = e.target.value)
 
-// Change locked button icon based on the locked status
-lockBtn.firstElementChild.innerHTML = (Note.currentNote.locked) ? "lock_open_right" : "lock"
+// Change locked button icon based on the locked status and toggle content editable based on the locked status
+document.addEventListener("DOMContentLoaded", () => {
+    if (Note.currentNote.locked) {
+        lockBtn.firstElementChild.innerHTML = "lock_open_right"
+        toggleContentEditable(false)   
+    } else {
+        lockBtn.firstElementChild.innerHTML = "lock"
+        toggleContentEditable(true)   
+    }
+})
 
 // Change the title box based on the actual note title
 titleBox.innerHTML = currentNote.title
