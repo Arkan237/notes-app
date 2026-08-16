@@ -15,11 +15,13 @@ function toggleDevMode() {
         document.body.appendChild(element)
         element.addEventListener("click", handleClick)
         window.addEventListener("keydown",handleKeydown)
+        sessionStorage.setItem("devMode", true)
     } else {
         const element = document.querySelector(".dev-mode")
         element.removeEventListener("click",handleClick)
         element.remove()
         window.removeEventListener("keydown",handleKeydown)
+        sessionStorage.setItem("devMode", false)
     }
     devMode = !devMode
 }
@@ -73,3 +75,5 @@ window.addEventListener("keydown", e => {
         toggleDevMode()
     }
 })
+
+if (sessionStorage.getItem("devMode") === "true") toggleDevMode()
