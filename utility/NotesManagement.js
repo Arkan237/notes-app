@@ -9,12 +9,12 @@ export class Note {
     static currentNote = JSON.parse(localStorage.getItem(sessionStorage.getItem("target")))
 
     constructor(title) {
-        // Add new notes on instance inisialization
+        // Add new notes on instance initialization
         this.#addNewNotes(title)
     }
 
-    // Function to add new notes
-    #addNewNotes(title) {
+    // Function to get current date and time
+    static #getCurrentDateTime() {
         // Get current time and formatted date as DD/MM/YYYY
         const time = Temporal.Now.plainTimeISO().toString({ smallestUnit: "minute" })
         const date = new Intl.DateTimeFormat("en-GB", {
@@ -23,35 +23,41 @@ export class Note {
             year: "numeric",
         }).format(Temporal.Now.plainDateISO())
 
+        // Return the date and time
+        return `${time} - ${date}`
+    }
+
+    // Function to add new notes
+    #addNewNotes(title) {
         // Create and add new card
-        const card = new Card({id: Date.now(), title, time: `${time} - ${date}`})
+        const card = new Card({id: Date.now(), title, time: Note.#getCurrentDateTime()})
 
         // Save the note data in the local storage
-        localStorage.setItem(card.id, JSON.stringify({title: card.title, time: card.time, content: ""}))
+        Note.setNote(card.id, {title: card.title, createTime: card.time, editTime: card.time, content: "", locked: false})
     }
 
     // Function to set note attributes
-    static setNote({title, content, editTime, locked} = {}) {
+    static setNote(id, {title, createTime, editTime, content, locked} = {}) {
         const updated = {
-            id: Note.currentNote.id,
             title: title ?? Note.currentNote.title,
-            time: editTime ?? Note.currentNote.time,
+            createTime: createTime ?? Note.currentNote.createTime,
+            editTime: editTime ?? Note.currentNote.editTime,
             content: content ?? Note.currentNote.content,
             locked: typeof locked === 'boolean' ? locked : Note.currentNote.locked,
         }
 
         // Update in-memory state and persist
         Note.currentNote = updated
-        localStorage.setItem(updated.id, JSON.stringify(updated))
+        localStorage.setItem(id, JSON.stringify(updated))
     }
 
     // Function to save note
     static saveNote(title, content) {
-        // Get note creation time
-        const timeCreated = Note.currentNote.time
+        // Get current note id
+        const currNoteId = sessionStorage.getItem("target")
 
-        // Save it to local storage
-        localStorage.setItem(Note.currentNote.id, JSON.stringify({id: Note.currentNote.id, title, time: timeCreated, content}))
+        // Save the changes to local storage
+        Note.setNote(currNoteId, {title, editTime: Note.#getCurrentDateTime(), content})
     }
 
     // Function to delete note

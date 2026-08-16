@@ -25,7 +25,7 @@ if (!localStorage.length) {
   for (let i = 0; i < localStorage.length; i++) {
     // Retrieve note data
     const data = JSON.parse(localStorage.getItem(localStorage.key(i)))
-    noteData.push({id: localStorage.key(i), ...data})
+    noteData.push({id: localStorage.key(i), ...data, time: data.createTime})
   }
   // Sort the array based on id
   noteData.sort((a, b) => a.id - b.id);
